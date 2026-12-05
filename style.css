@@ -226,6 +226,7 @@ body::before {
   padding: .38rem .72rem;
   font-size: .875rem; font-weight: 500; color: var(--text-muted);
   border-radius: 100px; transition: color .2s, background .2s; position: relative;
+  white-space: nowrap;
 }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
 .nav-links a.active { color: var(--text); }

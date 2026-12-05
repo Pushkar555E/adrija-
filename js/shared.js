@@ -71,7 +71,7 @@ export function injectFooter() {
         <div class="google-dots"><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span></div>
       </div>
       <p class="footer-tagline">Student · Developer · Skincare Geek · <span style="color:var(--ms-blue)">Microsoft</span> &amp; <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong> Lover</p>
-      <p class="footer-meta">© 2025 · Adrija · Built with 💖 and lots of moisturiser</p>
+      <p class="footer-meta">© 2026 · Adrija Paul · Built with 💖 and lots of moisturiser</p>
       <div class="footer-links">
         <a href="https://github.com/" target="_blank">GitHub</a>
         <a href="https://linkedin.com/" target="_blank">LinkedIn</a>

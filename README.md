@@ -1,8 +1,8 @@
-# 🌸 Adrija P — Personal Portfolio
+# 🌸 Adrija Paul — Personal Portfolio
 
 > *"Good skin, like good code, is built one layer at a time."*
 
-A **premium, feminine-tech portfolio** built for Adrija — a CS student, Microsoft & Google enthusiast, skincare geek, and aspiring software engineer. Featuring a rose-gold, midnight-navy & lavender design system with interactive 3D WebGL visuals.
+A **premium, feminine-tech portfolio** built for Adrija Paul — a CS student, Microsoft & Google enthusiast, skincare geek, and aspiring software engineer. Featuring a rose-gold, midnight-navy & lavender design system with interactive 3D WebGL visuals.
 
 ---
 
@@ -64,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Open your browser at `http://localhost:5173` to see the portfolio.
+Open your browser at `http://localhost:5174` to see the portfolio.
 
 ### Build for Production
 
@@ -131,4 +131,4 @@ Feel free to reach out via the [Contact page](pages/contact.html) on the portfol
 
 ---
 
-<p align="center">Made with 💖 & ☕ by Adrija P</p>
+<p align="center">Made with 💖 & ☕ by Adrija Paul</p>
