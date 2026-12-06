@@ -1,17 +1,13 @@
 {
   "name": "adrija-paul-portfolio",
-  "version": "1.0.0",
-  "description": "Adrija Paul — Personal Portfolio: 3D WebGL + Full Portfolio Experience",
+  "version": "1.1.0",
+  "description": "Adrija Paul — Computer Science & Technology Student | Cloud, AI & Web Developer Portfolio",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
-  },
-  "dependencies": {
-    "gsap": "^3.15.0",
-    "three": "^0.184.0"
   },
   "devDependencies": {
     "vite": "^8.0.4"

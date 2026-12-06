@@ -2,6 +2,12 @@
    SHARED — Adrija Paul Portfolio (Nav, Footer, Skip Link, Reveal)
    ===================================================================== */
 
+export const PROFILE_LINKS = {
+  github: 'https://github.com/Adrija05D',
+  linkedin: 'https://www.linkedin.com/in/adrija-paul-714851339',
+  googleSkills: 'https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032',
+};
+
 export function injectNav(activePage = '') {
   const nav = document.createElement('nav');
   nav.className = 'nav';
@@ -12,8 +18,8 @@ export function injectNav(activePage = '') {
     { key: 'home',     label: 'Home' },
     { key: 'about',    label: 'About' },
     { key: 'skills',   label: 'Skills' },
+    { key: 'badges',   label: 'Cloud Badges' },
     { key: 'projects', label: 'Projects' },
-    { key: 'lab',      label: '✦ 3D Lab' },
     { key: 'journey',  label: 'Journey' },
     { key: 'contact',  label: 'Contact', cta: true },
   ];
@@ -71,14 +77,15 @@ export function injectFooter() {
       <div class="footer-logo">Adrija Paul</div>
       <div style="display:flex;gap:1rem;align-items:center;margin:0.25rem 0" aria-hidden="true">
         <div class="ms-squares" style="width:18px;height:18px"><span></span><span></span><span></span><span></span></div>
-        <span style="font-size:0.78rem;color:var(--text-dim)">×</span>
+        <span style="font-size:0.78rem;color:var(--text-dim)">&times;</span>
         <div class="google-dots"><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span></div>
       </div>
-      <p class="footer-tagline">CS Student · Web &amp; Cloud Developer · <span style="color:var(--ms-blue)">Microsoft</span> &amp; <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong> Enthusiast</p>
-      <p class="footer-meta">© 2026 Adrija Paul · Software Engineering Portfolio</p>
+      <p class="footer-tagline">CST Diploma Student &middot; Cloud, AI &amp; Software Developer &middot; <span style="color:var(--ms-blue)">Microsoft</span> &amp; <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong> Learner</p>
+      <p class="footer-meta">&copy; 2026 Adrija Paul &middot; JIS School of Polytechnic, Kalyani</p>
       <div class="footer-links">
-        <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/adrija-paul-714851339" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${PROFILE_LINKS.googleSkills}" target="_blank" rel="noopener noreferrer">Google Skills</a>
+        <a href="${PROFILE_LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${PROFILE_LINKS.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${contactHref}">Contact</a>
       </div>
       <div class="footer-brand-bar" aria-hidden="true">

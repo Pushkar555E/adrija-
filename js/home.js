@@ -12,12 +12,17 @@ initReveal();
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target;
-      const target = parseInt(el.dataset.count, 10);
+      const target = parseFloat(el.dataset.count);
+      const decimals = Number(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix ?? '+';
       const start = performance.now();
       const step = now => {
-        const p = Math.min((now - start) / 700, 1);
+        const p = Math.min((now - start) / 450, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target) + '+';
+        const val = eased * target;
+        el.textContent = (decimals > 0
+          ? val.toFixed(decimals)
+          : Math.round(val).toLocaleString('en-US')) + suffix;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
