@@ -32,10 +32,19 @@ export function injectNav(activePage = '') {
     `<li><a href="${link(p.key)}" class="${[activePage === p.key ? 'active' : '', p.cta ? 'nav-cta' : ''].join(' ').trim()}">${p.label}</a></li>`
   ).join('');
 
+  const logoSVG = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="nav-ap-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F43F8E"/><stop offset="55%" stop-color="#C084FC"/><stop offset="100%" stop-color="#4285F4"/></linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#07090e" stroke="url(#nav-ap-g)" stroke-width="3"/>
+    <path d="M18 44 L29 18 H35 L46 44 H39.6 L32 24.8 L24.4 44 Z" fill="#ffffff"/>
+    <path d="M25.5 34.5 H38.5" stroke="#F43F8E" stroke-width="3.4" stroke-linecap="round"/>
+  </svg>`;
+
   nav.innerHTML = `
     <div class="nav-inner">
-      <a href="${isRoot ? './' : '../index.html'}" class="nav-logo">
-        <div class="ms-squares" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <a href="${isRoot ? './' : '../index.html'}" class="nav-logo" aria-label="Adrija Paul Home">
+        ${logoSVG}
         <span>Adrija</span>
       </a>
       <ul class="nav-links" id="navLinks">${linksHTML}</ul>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Adrija Paul Logo">
+  <defs>
+    <linearGradient id="ap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F43F8E" />
+      <stop offset="55%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#4285F4" />
+    </linearGradient>
+    <linearGradient id="ap-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A4EF" />
+      <stop offset="33%" stop-color="#4285F4" />
+      <stop offset="66%" stop-color="#34A853" />
+      <stop offset="100%" stop-color="#F43F8E" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#07090e" stroke="url(#ap-grad)" stroke-width="2.5" />
+  <path d="M18 44 L29 18 H35 L46 44 H39.6 L32 24.8 L24.4 44 Z" fill="#ffffff" />
+  <path d="M25.5 34.5 H38.5" stroke="#F43F8E" stroke-width="3.2" stroke-linecap="round" />
+  <rect x="17" y="50" width="30" height="3" rx="1.5" fill="url(#ap-bar)" />
+</svg>
