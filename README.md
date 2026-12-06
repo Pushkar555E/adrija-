@@ -1,18 +1,18 @@
 # Adrija Paul — Developer Portfolio
 
-Personal multi-page software engineering portfolio for **Adrija Paul** (`https://adrija-nine.vercel.app/`) — Computer Science & Technology Diploma student at **JIS School of Polytechnic, Kalyani** (`7.9/10 CGPA`), Google Skills **Silver League (`89,876 pts`)**, and aspiring Cloud, AI & Web Software Developer.
+Multi-page software & cloud portfolio for **Adrija Paul** (`https://adrija-nine.vercel.app/`), Computer Science & Technology Diploma student at **JIS School of Polytechnic, Kalyani** (`7.9/10 CGPA`) and Google Skills **Silver League (`89,876 pts`)** learner.
 
 ## Highlights
 
-- **Ecosystem Identity**: Preserves Microsoft's 4-color mark (`#F25022`, `#7FBA00`, `#00A4EF`, `#FFB900`) and Google's 4-color palette (`#4285F4`, `#EA4335`, `#FBBC05`, `#34A853`) paired with a midnight dark slate + silk-rose aesthetic.
-- **Multi-Page Vite Architecture**:
-  - `index.html` — Hero profile summary, animated achievement metrics (`89,876` points, `10+` badges, `7.9` CGPA), portfolio directory, Microsoft × Google engineering influences
-  - `pages/about.html` — CST Diploma academic background, engineering principles, and career focus
-  - `pages/skills.html` — Cloud Computing, AI & ML APIs, Data & BigQuery Analytics, App Dev / Kubernetes, and Interface Craft
-  - `pages/badges.html` — Silver League credential showcase with filterable skill badges (`AI & Vision`, `Data & BigQuery`, `App Dev & Kubernetes`, `Cloud Security`) and 6 completed pathways
-  - `pages/projects.html` — Cloud & AI architecture lab highlights, live portfolio build, and planned projects
-  - `pages/journey.html` — Academic timeline, cloud milestones, and software career roadmap
-  - `pages/contact.html` — Direct verified links to LinkedIn, Google Skills, and GitHub plus clipboard-assisted message form
+- **Brand Palette**: Preserves Microsoft's 4-color mark (`#F25022`, `#7FBA00`, `#00A4EF`, `#FFB900`) and Google's 4-color palette (`#4285F4`, `#EA4335`, `#FBBC05`, `#34A853`) over a midnight dark canvas with silk-rose accents.
+- **Curated Multi-Page Structure**:
+  - `index.html` — Profile summary, Google Skills Silver League & Level 3 metrics, portfolio directory
+  - `pages/about.html` — CST Diploma academic background, principles, and SWE focus
+  - `pages/skills.html` — Cloud Infra & Terraform, AI & ML APIs, BigQuery Data, App Delivery & Frontend UI
+  - `pages/badges.html` — Silver League banner (`89,876 pts`), 6 highlighted GCP badges with interactive domain filters, and 3 Level 3 tracks
+  - `pages/projects.html` — Original web engineering builds separated honestly from guided cloud labs
+  - `pages/journey.html` — CST Diploma & cloud milestones paired with engineering targets
+  - `pages/contact.html` — Verified links to LinkedIn, Google Skills, and GitHub
   - `pages/404.html` — Custom 404 fallback page
 
 ## Local Development
@@ -20,13 +20,6 @@ Personal multi-page software engineering portfolio for **Adrija Paul** (`https:/
 ```powershell
 npm install
 npm run dev
-```
-
-## Production Build
-
-```powershell
-npm run build
-npm run preview
 ```
 
 ## Verified Profiles
