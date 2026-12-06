@@ -6,15 +6,12 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { RGBShiftShader } from 'three/examples/jsm/shaders/RGBShiftShader.js';
-import { injectNav, injectFooter, injectCursor, injectScrollProgress, initReveal, initGlassCardGlow, injectPreloader } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 
-injectPreloader();
-injectCursor();
 injectScrollProgress();
 injectNav('lab');
 injectFooter();
 initReveal();
-initGlassCardGlow();
 
 // ─── Three.js Core Setup ─────────────────────────────────────────
 const canvas3d = document.querySelector('#canvas3d');
@@ -46,24 +43,18 @@ function resize3D() {
 resize3D();
 window.addEventListener('resize', resize3D, { passive: true });
 
-// ─── Audio ───────────────────────────────────────────────────────
+// Optional microphone audio reactivity (no synthetic oscillator drone)
 let audioCtx, analyser, dataArray;
 function initAudio(stream) {
-  if (audioCtx) return;
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const osc = audioCtx.createOscillator(); osc.type = 'triangle'; osc.frequency.value = 55;
-  const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 200;
-  const gain = audioCtx.createGain(); gain.gain.value = 0.1;
-  osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); osc.start();
-  window.addEventListener('mousemove', e => {
-    const my = e.clientY / window.innerHeight;
-    if (audioCtx.state === 'running') filter.frequency.linearRampToValueAtTime(100 + (1 - my) * 800, audioCtx.currentTime + 0.1);
-  });
-  if (stream && stream.getAudioTracks().length > 0) {
+  if (audioCtx || !stream || stream.getAudioTracks().length === 0) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const src = audioCtx.createMediaStreamSource(stream);
-    analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
-    src.connect(analyser); dataArray = new Uint8Array(analyser.frequencyBinCount);
-  }
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+  } catch {}
 }
 
 // ─── Webcam ───────────────────────────────────────────────────────
@@ -167,14 +158,6 @@ const holoPanels = document.querySelectorAll('.holo-panel');
 holoNavItems.forEach(item => {
   item.addEventListener('click', () => {
     if (!holoReady) return;
-    if (audioCtx?.state === 'running') {
-      const blip = audioCtx.createOscillator(); blip.type = 'square';
-      blip.frequency.setValueAtTime(600, audioCtx.currentTime);
-      blip.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.1);
-      const bg = audioCtx.createGain(); bg.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      bg.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-      blip.connect(bg); bg.connect(audioCtx.destination); blip.start(); blip.stop(audioCtx.currentTime + 0.1);
-    }
     holoNavItems.forEach(n => n.classList.remove('active'));
     item.classList.add('active');
     const t = item.getAttribute('data-target');

@@ -1,139 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <meta name="description" content="Projects by Adrija Paul — skincare tracker, beauty blog, Azure apps and more."/>
-  <meta name="robots" content="index, follow"/>
-  <title>Projects — Adrija Paul</title>
-  <link rel="canonical" href="https://adrija-nine.vercel.app/pages/projects.html"/>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>"/>
-  <link rel="stylesheet" href="../style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &mdash; Adrija Paul</title>
+  <meta name="description" content="Selected web engineering projects, Three.js interactive experiments, and upcoming UI builds by Adrija Paul." />
+  <link rel="canonical" href="https://adrija-nine.vercel.app/pages/projects.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2307090e'/><rect x='4' y='4' width='11' height='11' fill='%23F25022'/><rect x='17' y='4' width='11' height='11' fill='%237FBA00'/><rect x='4' y='17' width='11' height='11' fill='%2300A4EF'/><rect x='17' y='17' width='11' height='11' fill='%23FFB900'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <div class="page-orbs"><div class="orb orb-ms"></div><div class="orb orb-rose"></div><div class="orb orb-lav"></div><div class="orb orb-gold"></div></div>
-  <div class="page-wrap">
 
-    <div class="page-hero">
+  <main class="page-wrap" id="main-content">
+
+    <section class="page-hero">
       <div class="container">
-        <div class="page-hero-eyebrow fade-in" style="--d:.1s;color:var(--lavender)">projects.work</div>
-        <h1 class="page-hero-title fade-in" style="--d:.2s">Things I've <span class="rose-text">Built</span></h1>
-        <p class="page-hero-sub fade-in" style="--d:.3s">From beauty tech to cloud apps — built with love and late nights</p>
+        <div class="page-hero-eyebrow" style="color:var(--g-green)">03 // Selected Work</div>
+        <h1 class="page-hero-title">Projects &amp; <span class="rose-text">Builds</span></h1>
+        <p class="page-hero-sub">Live interactive builds paired with transparent work-in-progress system specs and GitHub repositories.</p>
       </div>
-    </div>
+    </section>
 
     <section class="section">
       <div class="container">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem">
-          <div>
-            <div class="section-eyebrow reveal" style="--d:0s;color:var(--lavender)">deployed.builds</div>
-            <h2 class="section-title reveal" style="--d:.1s">All Projects</h2>
-          </div>
-          <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="btn btn-ghost reveal" style="--d:.2s">View GitHub</a>
-        </div>
-
         <div class="projects-grid">
 
-          <article class="project-card glass-card reveal" style="--d:0s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#1a051a,#3d0f3d)">
-              <span class="project-num">01</span>
-              <span class="project-emoji">🌸</span>
+          <!-- 01: Live Interactive Showcase -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--ms-blue)">
+            <div class="project-visual">
+              <span class="project-num">01 / LIVE LAB</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <defs>
+                  <radialGradient id="g1" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#00A4EF" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#0a0e17" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="360" height="175" fill="url(#g1)" />
+                <circle cx="180" cy="88" r="56" fill="none" stroke="#00A4EF" stroke-width="1" stroke-dasharray="4 5" />
+                <circle cx="180" cy="88" r="36" fill="none" stroke="#F43F8E" stroke-width="1.2" />
+                <circle cx="128" cy="64" r="3" fill="#4285F4" />
+                <circle cx="222" cy="58" r="3" fill="#34A853" />
+                <circle cx="218" cy="122" r="3" fill="#FBBC05" />
+                <circle cx="140" cy="118" r="3" fill="#EA4335" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag">React</span><span class="ptag">Firebase</span><span class="ptag">AI</span></div>
-              <h3 class="project-title">Glow Tracker — Skincare AI App</h3>
-              <p class="project-desc">An AI-powered skincare routine tracker that analyses your skin type, suggests ingredients, and logs your skincare progress with before/after comparisons. Built with Google Firebase.</p>
+              <div class="project-tags">
+                <span class="ptag">Three.js</span><span class="ptag">WebRTC</span><span class="ptag">BufferGeometry</span>
+              </div>
+              <h2 class="project-title">Particle Mirror 3D Lab</h2>
+              <p class="project-desc">Real-time 10,000-vertex point cloud mapping live webcam luminance into depth plus procedural DNA helix, Torus Knot, and Matrix morph modes.</p>
               <div class="project-links">
-                <a href="#" class="plink plink-primary">Live Demo</a>
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+                <a href="./lab.html" class="plink plink-primary">Launch Live Lab &rarr;</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass-card reveal" style="--d:.1s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#050a1a,#0a1833)">
-              <span class="project-num">02</span>
-              <span class="project-emoji">☁️</span>
+          <!-- 02: Portfolio Engineering Architecture -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--rose)">
+            <div class="project-visual">
+              <span class="project-num">02 / LIVE SITE</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <rect x="44" y="28" width="272" height="118" rx="10" fill="#101520" stroke="rgba(255,255,255,0.14)" />
+                <rect x="60" y="46" width="68" height="10" rx="4" fill="#F43F8E" />
+                <rect x="60" y="68" width="142" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
+                <rect x="60" y="84" width="110" height="8" rx="4" fill="rgba(255,255,255,0.12)" />
+                <rect x="60" y="106" width="52" height="22" rx="6" fill="#00A4EF" />
+                <rect x="120" y="106" width="52" height="22" rx="6" fill="#34A853" />
+                <rect x="234" y="46" width="66" height="82" rx="8" fill="#161d2b" stroke="rgba(255,255,255,0.1)" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag">Azure</span><span class="ptag">Python</span><span class="ptag">Flask</span></div>
-              <h3 class="project-title">Azure Study Planner</h3>
-              <p class="project-desc">A web app to help students plan their Microsoft Azure certification journey. Pulls resources from Microsoft Learn, tracks progress, and sends reminders. My first real Azure project!</p>
+              <div class="project-tags">
+                <span class="ptag">Vite</span><span class="ptag">Design System</span><span class="ptag">Vercel</span>
+              </div>
+              <h2 class="project-title">Multi-Page Developer Portfolio</h2>
+              <p class="project-desc">Zero-framework Vite multi-page application built with shared ES modules, semantic accessibility roles, and Microsoft/Google brand color tokens.</p>
               <div class="project-links">
-                <a href="#" class="plink plink-ms">View App</a>
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ms">View GitHub &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass-card reveal" style="--d:.2s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#0f0518,#1d0a2e)">
-              <span class="project-num">03</span>
-              <span class="project-emoji">💜</span>
+          <!-- 03: Skincare Tracker (In Design) -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--lavender)">
+            <div class="project-visual">
+              <span class="project-num">03 / IN DESIGN</span>
+              <span class="project-wip">Planned Build</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <rect x="64" y="34" width="104" height="108" rx="10" fill="#101520" stroke="rgba(167,139,250,0.4)" />
+                <rect x="192" y="34" width="104" height="48" rx="10" fill="#101520" stroke="rgba(244,63,142,0.4)" />
+                <rect x="192" y="94" width="104" height="48" rx="10" fill="#101520" stroke="rgba(0,164,239,0.4)" />
+                <circle cx="84" cy="56" r="6" fill="#A78BFA" />
+                <rect x="78" y="74" width="74" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
+                <rect x="78" y="88" width="56" height="6" rx="3" fill="rgba(255,255,255,0.12)" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JS</span></div>
-              <h3 class="project-title">Beauty Blog — Skincare Diaries</h3>
-              <p class="project-desc">A personal beauty and skincare blog with product reviews, ingredient breakdowns, and my personal routine journal. Clean, feminine design with dark mode toggle.</p>
+              <div class="project-tags">
+                <span class="ptag">React</span><span class="ptag">TypeScript</span><span class="ptag">LocalStorage</span>
+              </div>
+              <h2 class="project-title">Skincare Routine &amp; Active Conflict Checker</h2>
+              <p class="project-desc">AM/PM routine scheduler designed to flag incompatible active ingredient pairings (such as retinoids + AHA/BHA acids) with calm mobile-first cards.</p>
               <div class="project-links">
-                <a href="#" class="plink plink-primary">Read Blog</a>
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">Follow on GitHub &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass-card reveal" style="--d:.3s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#0a0510,#150820)">
-              <span class="project-num">04</span>
-              <span class="project-wip">🌸 In Progress</span>
-              <span class="project-emoji">✦</span>
+          <!-- 04: Cloud Study Companion -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--ms-green)">
+            <div class="project-visual">
+              <span class="project-num">04 / CONCEPT</span>
+              <span class="project-wip">Planned Spec</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <path d="M90 112 h180" stroke="rgba(127,186,0,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <rect x="66" y="48" width="64" height="44" rx="8" fill="#101520" stroke="#F25022" />
+                <rect x="148" y="48" width="64" height="44" rx="8" fill="#101520" stroke="#00A4EF" />
+                <rect x="230" y="48" width="64" height="44" rx="8" fill="#101520" stroke="#7FBA00" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag">Three.js</span><span class="ptag">WebGL</span><span class="ptag">GSAP</span></div>
-              <h3 class="project-title">Particle Mirror — 3D WebGL Lab</h3>
-              <p class="project-desc">Interactive 10,000-point WebGL particle system that mirrors your face in real time using webcam + GPU computing. Multiple shape modes including DNA and neural patterns.</p>
+              <div class="project-tags">
+                <span class="ptag">Azure</span><span class="ptag">Flashcards</span><span class="ptag">REST API</span>
+              </div>
+              <h2 class="project-title">Azure Study Roadmap Dashboard</h2>
+              <p class="project-desc">Structured spaced-repetition study board tailored for AZ-900 cloud concepts, lab checklists, and peer note sharing.</p>
               <div class="project-links">
-                <a href="./lab.html" class="plink plink-primary">Open Lab ✦</a>
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">Follow on GitHub &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass-card reveal" style="--d:.4s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#0a0a05,#1a180a)">
-              <span class="project-num">05</span>
-              <span class="project-emoji">📊</span>
+          <!-- 05: Responsive UI Pattern Library -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--g-blue)">
+            <div class="project-visual">
+              <span class="project-num">05 / COMPONENT LAB</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <rect x="52" y="38" width="120" height="98" rx="10" fill="#101520" stroke="#4285F4" />
+                <rect x="188" y="38" width="120" height="44" rx="8" fill="#101520" stroke="#34A853" />
+                <rect x="188" y="92" width="56" height="44" rx="8" fill="#101520" stroke="#FBBC05" />
+                <rect x="252" y="92" width="56" height="44" rx="8" fill="#101520" stroke="#EA4335" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag">React</span><span class="ptag">Vite</span><span class="ptag">OpenWeather API</span></div>
-              <h3 class="project-title">Weather Dashboard</h3>
-              <p class="project-desc">Premium weather app with real-time data, interactive maps, glassmorphism UI, and dynamic themes that change with the weather. Deployed on Azure Static Web Apps.</p>
+              <div class="project-tags">
+                <span class="ptag">CSS Tokens</span><span class="ptag">WCAG A11y</span><span class="ptag">Responsive</span>
+              </div>
+              <h2 class="project-title">Tokenized Dark UI Component Kit</h2>
+              <p class="project-desc">Reusable card, navigation, and keyboard-accessible modal primitives built with zero external CSS frameworks.</p>
               <div class="project-links">
-                <a href="#" class="plink plink-ms">Live Demo</a>
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">Explore Repos &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass-card reveal" style="--d:.5s">
-            <div class="project-visual" style="background:linear-gradient(135deg,#0a050a,#200520)">
-              <span class="project-num">06</span>
-              <span class="project-wip" style="color:var(--lavender);background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.2)">💜 Planned</span>
-              <span class="project-emoji">🤖</span>
+          <!-- 06: Student Tech Community Hub -->
+          <div class="glass-card project-card reveal" style="--card-accent:var(--g-yellow)">
+            <div class="project-visual">
+              <span class="project-num">06 / COMMUNITY</span>
+              <span class="project-wip">Planned Spec</span>
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <circle cx="120" cy="88" r="22" fill="#101520" stroke="#00A4EF" stroke-width="1.5" />
+                <circle cx="180" cy="60" r="22" fill="#101520" stroke="#FBBC05" stroke-width="1.5" />
+                <circle cx="240" cy="88" r="22" fill="#101520" stroke="#F43F8E" stroke-width="1.5" />
+                <line x1="138" y1="77" x2="162" y2="68" stroke="rgba(255,255,255,0.25)" />
+                <line x1="198" y1="68" x2="222" y2="77" stroke="rgba(255,255,255,0.25)" />
+              </svg>
             </div>
             <div class="project-body">
-              <div class="project-tags"><span class="ptag" style="color:var(--ms-blue);border-color:rgba(0,120,212,0.2)">Azure AI</span><span class="ptag" style="color:var(--lavender);border-color:rgba(167,139,250,0.2)">Copilot</span></div>
-              <h3 class="project-title">SkinAI — Copilot-Powered Assistant</h3>
-              <p class="project-desc">A conversational AI skincare assistant built on Azure Cognitive Services + Microsoft Copilot studio. Chat with an AI that recommends routines and ingredients for your skin type.</p>
+              <div class="project-tags">
+                <span class="ptag">Campus</span><span class="ptag">Events</span><span class="ptag">JavaScript</span>
+              </div>
+              <h2 class="project-title">Campus Developer Event Index</h2>
+              <p class="project-desc">Lightweight directory concept for indexing student workshops, hackathon starter packs, and Microsoft / Google study jams.</p>
               <div class="project-links">
-                <a href="#" class="plink" style="background:var(--ms-blue);color:white">Coming Soon</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub Profile &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
 
+        </div>
+
+        <div style="text-align:center;margin-top:3rem" class="reveal">
+          <a href="./lab.html" class="btn btn-rose">Open 3D Mirror Lab &rarr;</a>
+          <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="margin-left:0.65rem">GitHub / Adrija05D &nearr;</a>
         </div>
       </div>
     </section>
-  </div>
+
+  </main>
+
   <script type="module" src="../js/projects.js"></script>
 </body>
 </html>

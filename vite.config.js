@@ -16,6 +16,7 @@ export default defineConfig({
         lab:      resolve(__dirname, 'pages/lab.html'),
         journey:  resolve(__dirname, 'pages/journey.html'),
         contact:  resolve(__dirname, 'pages/contact.html'),
+        notFound: resolve(__dirname, 'pages/404.html'),
       },
     },
   },
