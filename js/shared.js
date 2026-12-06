@@ -61,6 +61,8 @@ export function injectNav(activePage = '') {
 }
 
 export function injectFooter() {
+  const isRoot = !window.location.pathname.includes('/pages/');
+  const contactHref = isRoot ? './pages/contact.html' : './contact.html';
   const footer = document.createElement('footer');
   footer.innerHTML = `
     <div class="footer-inner">
@@ -73,9 +75,9 @@ export function injectFooter() {
       <p class="footer-tagline">Student · Developer · Skincare Geek · <span style="color:var(--ms-blue)">Microsoft</span> &amp; <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong> Lover</p>
       <p class="footer-meta">© 2026 · Adrija Paul · Built with 💖 and lots of moisturiser</p>
       <div class="footer-links">
-        <a href="https://github.com/" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
-        <a href="mailto:adrija@example.com">Email</a>
+        <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/adrija-paul-714851339" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${contactHref}">Contact</a>
       </div>
       <div class="footer-brand-bar">
         <span></span><span></span><span></span><span></span><span></span><span></span>
