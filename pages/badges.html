@@ -15,11 +15,12 @@
   <meta property="og:image" content="https://adrija-nine.vercel.app/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://adrija-nine.vercel.app/og-card.svg" />
+  <script>try{var t=localStorage.getItem('adrija-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adrija Paul","item":"https://adrija-nine.vercel.app/"},{"@type":"ListItem","position":2,"name":"Cloud Badges","item":"https://adrija-nine.vercel.app/pages/badges.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -29,8 +30,8 @@
     <section class="page-hero">
       <div class="container">
         <div class="page-hero-eyebrow" style="color:var(--g-blue)">03 // Verified Google Cloud Credentials</div>
-        <h1 class="page-hero-title">Cloud &amp; AI <span class="rose-text">Credentials</span></h1>
-        <p class="page-hero-sub">Curated highlights from my Google Skills Silver League track across Kubernetes, API Gateway, AI APIs, BigQuery, and DevSecOps.</p>
+        <h1 class="page-hero-title">Cloud &amp; AI <span class="serif-accent">Credentials</span></h1>
+        <p class="page-hero-sub">Selected high-signal lab badges from my Google Skills Silver League track across Kubernetes, API Gateway, AI APIs, BigQuery, and DevSecOps.</p>
       </div>
     </section>
 
@@ -42,10 +43,10 @@
           <div>
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.55rem">
               <div class="google-dots" aria-hidden="true"><span style="width:10px;height:10px"></span><span style="width:10px;height:10px"></span><span style="width:10px;height:10px"></span><span style="width:10px;height:10px"></span></div>
-              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--rose-soft);text-transform:uppercase;letter-spacing:0.08em">Google Skills Public Profile</span>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--rose);text-transform:uppercase;letter-spacing:0.08em">Google Skills Public Profile</span>
             </div>
             <div class="league-points">Silver League &middot; 89,876 pts</div>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;max-width:560px">Highlighted below are 6 highest-signal technical skill badges. All 10+ completed badges and lab records are publicly verifiable on Google Skills.</p>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;max-width:560px">Select any badge below to inspect the underlying cloud services, IAM boundaries, and lab workflows &mdash; or verify all 10+ badges on Google Skills.</p>
           </div>
           <a href="https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032" target="_blank" rel="noopener noreferrer" class="btn btn-rose">View Full Profile (10+ Badges) &nearr;</a>
         </div>
@@ -59,42 +60,48 @@
           <button type="button" class="filter-pill" data-filter="security" aria-pressed="false">Cloud Security (1)</button>
         </div>
 
-        <!-- 6 High-Signal Curated Badges (Recruiter-Trimmed, Zero Redundancy) -->
+        <!-- 6 High-Signal Badges with Interactive Architecture Inspector -->
         <div class="badges-grid reveal">
           <div class="glass-card badge-card" data-category="appdev" style="--badge-color:var(--ms-blue)">
             <span class="badge-cat">Containers &amp; GKE</span>
             <h2 class="badge-title">Deploy Kubernetes Applications on Google Cloud</h2>
             <p class="badge-desc">Packaged container images, deployed workloads to GKE clusters, configured load balancing, and verified rolling updates.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="gke">Inspect Architecture &rarr;</button></div>
           </div>
 
           <div class="glass-card badge-card" data-category="appdev" style="--badge-color:var(--rose)">
             <span class="badge-cat">Serverless &amp; APIs</span>
             <h2 class="badge-title">Deploy and Secure Serverless APIs with API Gateway</h2>
             <p class="badge-desc">Built OpenAPI-backed serverless endpoints with Cloud Functions routing, key authentication, and API Gateway security policies.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="apigw">Inspect Architecture &rarr;</button></div>
           </div>
 
           <div class="glass-card badge-card" data-category="ai" style="--badge-color:var(--lavender)">
             <span class="badge-cat">AI &amp; Vision</span>
             <h2 class="badge-title">Analyze Images with the Cloud Vision API</h2>
             <p class="badge-desc">Implemented image classification, text OCR extraction, and automated labeling through authenticated GCP Vision inference.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="vision">Inspect Architecture &rarr;</button></div>
           </div>
 
           <div class="glass-card badge-card" data-category="ai" style="--badge-color:var(--g-blue)">
             <span class="badge-cat">AI &amp; Speech / NLP</span>
             <h2 class="badge-title">Implement Speech and Language Solutions with Pre-trained APIs</h2>
             <p class="badge-desc">Built speech transcription and Natural Language entity/sentiment extraction workflows using pre-trained GCP ML endpoints.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="speech">Inspect Architecture &rarr;</button></div>
           </div>
 
           <div class="glass-card badge-card" data-category="data" style="--badge-color:var(--g-green)">
             <span class="badge-cat">Streaming Data &amp; BigQuery</span>
             <h2 class="badge-title">Create a Streaming Data Lake on Cloud Storage</h2>
             <p class="badge-desc">Ingested streaming Pub/Sub events via Dataflow into Cloud Storage data lakes and queried analytics in BigQuery.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="datalake">Inspect Architecture &rarr;</button></div>
           </div>
 
           <div class="glass-card badge-card" data-category="security" style="--badge-color:var(--g-red)">
             <span class="badge-cat">DevSecOps &amp; Networking</span>
             <h2 class="badge-title">Secure Software Delivery &amp; Cloud Networking</h2>
             <p class="badge-desc">Applied Cloud Build vulnerability scanning, Binary Authorization, private VPC rules, and IAP-secured administrative access.</p>
+            <div class="badge-foot"><button type="button" class="plink plink-ghost" data-spec="secops">Inspect Architecture &rarr;</button></div>
           </div>
         </div>
 
@@ -106,8 +113,8 @@
       <div class="container">
         <div class="reveal">
           <div class="section-eyebrow" style="color:var(--rose)">Flagship Specializations</div>
-          <h2 class="section-title">Completed <span class="rose-text">Level 3 Tracks</span></h2>
-          <p class="section-sub">Three advanced multi-lab tracks completed alongside Level 2 AI, automation, and cloud operations pathways.</p>
+          <h2 class="section-title">Completed <span class="serif-accent">Level 3</span> Tracks</h2>
+          <p class="section-sub">Three advanced multi-lab pathways completed alongside Level 2 AI, automation, and cloud operations curricula.</p>
         </div>
 
         <div class="pathways-grid reveal">
@@ -126,7 +133,7 @@
         </div>
 
         <div style="text-align:center;margin-top:2.75rem" class="reveal">
-          <a href="./projects.html" class="btn btn-rose">See Shipped Code &amp; Builds &rarr;</a>
+          <a href="./projects.html" class="btn btn-rose">View Code &amp; Builds &rarr;</a>
           <a href="https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="margin-left:0.65rem">Verify All 10+ Badges &nearr;</a>
         </div>
       </div>

@@ -15,11 +15,12 @@
   <meta property="og:image" content="https://adrija-nine.vercel.app/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://adrija-nine.vercel.app/og-card.svg" />
+  <script>try{var t=localStorage.getItem('adrija-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adrija Paul","item":"https://adrija-nine.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://adrija-nine.vercel.app/pages/projects.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -29,8 +30,8 @@
     <section class="page-hero">
       <div class="container">
         <div class="page-hero-eyebrow" style="color:var(--g-green)">04 // Software &amp; Frontend Work</div>
-        <h1 class="page-hero-title">Code &amp; <span class="rose-text">Builds</span></h1>
-        <p class="page-hero-sub">Original codebase work separated honestly from guided cloud labs &mdash; live frontend execution paired with planned engineering builds.</p>
+        <h1 class="page-hero-title">Code &amp; <span class="serif-accent">Builds</span></h1>
+        <p class="page-hero-sub">Live web engineering systems paired with open-source application specifications and interactive architecture breakdowns.</p>
       </div>
     </section>
 
@@ -42,37 +43,60 @@
           <div class="glass-card project-card reveal" style="--card-accent:var(--rose)">
             <div class="project-visual">
               <span class="project-num">01 / LIVE SITE</span>
-              <svg viewBox="0 0 360 170" aria-hidden="true">
-                <rect x="46" y="28" width="268" height="114" rx="10" fill="#101520" stroke="rgba(249,168,212,0.22)" />
-                <rect x="62" y="46" width="70" height="10" rx="4" fill="#F43F8E" />
-                <rect x="62" y="68" width="140" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
-                <rect x="62" y="84" width="108" height="8" rx="4" fill="rgba(255,255,255,0.12)" />
-                <rect x="62" y="104" width="52" height="22" rx="6" fill="#4285F4" />
-                <rect x="122" y="104" width="52" height="22" rx="6" fill="#00A4EF" />
-                <rect x="234" y="46" width="64" height="80" rx="8" fill="#161d2b" stroke="rgba(255,255,255,0.1)" />
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pv1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F43F8E" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#4285F4" stop-opacity="0.16" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="175" fill="url(#pv1)" />
+                <rect x="38" y="28" width="284" height="122" rx="12" fill="#0d121d" stroke="rgba(249,168,212,0.34)" />
+                <rect x="54" y="42" width="110" height="8" rx="4" fill="#F43F8E" />
+                <rect x="54" y="60" width="148" height="10" rx="4" fill="rgba(255,255,255,0.85)" />
+                <rect x="54" y="78" width="118" height="6" rx="3" fill="rgba(255,255,255,0.28)" />
+                <rect x="54" y="96" width="60" height="22" rx="11" fill="#F43F8E" />
+                <rect x="122" y="96" width="60" height="22" rx="11" fill="#4285F4" />
+                <rect x="226" y="44" width="78" height="88" rx="10" fill="#131a29" stroke="rgba(0,164,239,0.4)" />
+                <circle cx="265" cy="76" r="16" fill="none" stroke="#C084FC" stroke-width="2" />
+                <rect x="242" y="104" width="46" height="6" rx="3" fill="#00A4EF" />
               </svg>
             </div>
             <div class="project-body">
               <div class="project-tags">
-                <span class="ptag">Vite</span><span class="ptag">ES Modules</span><span class="ptag">CSS Tokens</span><span class="ptag">Vercel</span>
+                <span class="ptag">Vite</span><span class="ptag">ES Modules</span><span class="ptag">Dark/Light</span><span class="ptag">Schema @graph</span>
               </div>
               <h2 class="project-title">Developer Portfolio &amp; Credential System</h2>
-              <p class="project-desc">Zero-framework multi-page web application with filterable Google Cloud badge verification, semantic accessibility, and a shared CSS token architecture.</p>
+              <p class="project-desc">Multi-page Vite web system with pre-paint dark/light theming, native architecture dialogs, domain-filtered GCP credentials, and custom SVG brand marks.</p>
               <div class="project-links">
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-primary">View GitHub &nearr;</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-primary">GitHub &nearr;</a>
+                <button type="button" class="plink plink-ghost" data-spec="portfolio">Details &rarr;</button>
               </div>
             </div>
           </div>
 
-          <!-- 02: Planned Consumer Utility -->
+          <!-- 02: Skincare Active Checker -->
           <div class="glass-card project-card reveal" style="--card-accent:var(--lavender)">
             <div class="project-visual">
               <span class="project-num">02 / IN DESIGN</span>
               <span class="project-wip">Planned Build</span>
-              <svg viewBox="0 0 360 170" aria-hidden="true">
-                <rect x="64" y="34" width="104" height="104" rx="10" fill="#101520" stroke="rgba(192,132,252,0.45)" />
-                <rect x="192" y="34" width="104" height="46" rx="10" fill="#101520" stroke="rgba(244,63,142,0.45)" />
-                <rect x="192" y="92" width="104" height="46" rx="10" fill="#101520" stroke="rgba(0,164,239,0.45)" />
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pv2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C084FC" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#F43F8E" stop-opacity="0.18" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="175" fill="url(#pv2)" />
+                <rect x="44" y="34" width="124" height="106" rx="12" fill="#0d121d" stroke="#C084FC" />
+                <rect x="60" y="52" width="44" height="8" rx="4" fill="#F43F8E" />
+                <rect x="60" y="70" width="90" height="6" rx="3" fill="rgba(255,255,255,0.45)" />
+                <rect x="60" y="84" width="70" height="6" rx="3" fill="rgba(255,255,255,0.22)" />
+                <rect x="60" y="106" width="56" height="18" rx="9" fill="rgba(52,168,83,0.25)" stroke="#34A853" />
+                <rect x="192" y="34" width="124" height="46" rx="10" fill="#0d121d" stroke="#F43F8E" />
+                <rect x="206" y="52" width="76" height="8" rx="4" fill="#F9A8D4" />
+                <rect x="192" y="94" width="124" height="46" rx="10" fill="#0d121d" stroke="#00A4EF" />
+                <rect x="206" y="112" width="64" height="8" rx="4" fill="#00A4EF" />
               </svg>
             </div>
             <div class="project-body">
@@ -80,24 +104,37 @@
                 <span class="ptag">TypeScript</span><span class="ptag">Gemini API</span><span class="ptag">Mobile UI</span>
               </div>
               <h2 class="project-title">Skincare Active Checker &amp; Routine Scheduler</h2>
-              <p class="project-desc">Upcoming consumer web app flagging conflicting active ingredients (e.g., retinoids + exfoliating acids) with clear AM/PM routine cards.</p>
+              <p class="project-desc">Consumer web tool detecting conflicting active ingredients (e.g., retinoids + exfoliating acids) with clear AM/PM routine scheduling cards.</p>
               <div class="project-links">
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">Follow on GitHub &nearr;</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub &nearr;</a>
+                <button type="button" class="plink plink-ghost" data-spec="skincare">Details &rarr;</button>
               </div>
             </div>
           </div>
 
-          <!-- 03: Planned Cloud API Mini-Project -->
+          <!-- 03: Serverless Study Notes & API Gateway Demo -->
           <div class="glass-card project-card reveal" style="--card-accent:var(--ms-blue)">
             <div class="project-visual">
               <span class="project-num">03 / UPCOMING</span>
               <span class="project-wip">Spec Phase</span>
-              <svg viewBox="0 0 360 170" aria-hidden="true">
-                <rect x="48" y="42" width="76" height="86" rx="10" fill="#101520" stroke="#4285F4" />
-                <rect x="142" y="42" width="76" height="86" rx="10" fill="#101520" stroke="#00A4EF" />
-                <rect x="236" y="42" width="76" height="86" rx="10" fill="#101520" stroke="#34A853" />
-                <line x1="124" y1="85" x2="142" y2="85" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
-                <line x1="218" y1="85" x2="236" y2="85" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <svg viewBox="0 0 360 175" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pv3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00A4EF" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#34A853" stop-opacity="0.18" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="175" fill="url(#pv3)" />
+                <rect x="38" y="48" width="74" height="78" rx="10" fill="#0d121d" stroke="#4285F4" />
+                <circle cx="75" cy="76" r="11" fill="none" stroke="#4285F4" stroke-width="2" />
+                <rect x="54" y="100" width="42" height="6" rx="3" fill="#4285F4" />
+                <path d="M112 87 H140" stroke="#F43F8E" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="140" y="48" width="80" height="78" rx="10" fill="#0d121d" stroke="#00A4EF" />
+                <rect x="158" y="72" width="44" height="8" rx="4" fill="#00A4EF" />
+                <rect x="158" y="90" width="32" height="6" rx="3" fill="rgba(255,255,255,0.35)" />
+                <path d="M220 87 H248" stroke="#34A853" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="248" y="48" width="74" height="78" rx="10" fill="#0d121d" stroke="#34A853" />
+                <rect x="266" y="72" width="38" height="28" rx="6" fill="rgba(52,168,83,0.22)" stroke="#34A853" />
               </svg>
             </div>
             <div class="project-body">
@@ -105,24 +142,24 @@
                 <span class="ptag">REST API</span><span class="ptag">Terraform</span><span class="ptag">GCP Cloud Run</span>
               </div>
               <h2 class="project-title">Serverless Study Notes &amp; API Gateway Demo</h2>
-              <p class="project-desc">Applying Level 3 Terraform Essentials and API Gateway knowledge to ship a clean REST backend + Terraform starter repo from scratch.</p>
+              <p class="project-desc">Applying Level 3 Terraform Essentials and API Gateway workflows to build an extensible backend API and IaC repository on GitHub.</p>
               <div class="project-links">
-                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ms">GitHub Profile &nearr;</a>
+                <a href="https://github.com/Adrija05D" target="_blank" rel="noopener noreferrer" class="plink plink-ms">GitHub &nearr;</a>
+                <button type="button" class="plink plink-ghost" data-spec="cloudapi">Details &rarr;</button>
               </div>
             </div>
           </div>
 
         </div>
 
-        <!-- Honest Callout Separating Guided Cloud Labs from Original Code -->
         <div class="glass-card league-banner reveal" style="margin-top:2.25rem;border-top-color:var(--ms-blue)">
           <div>
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.4rem">
               <div class="google-dots" aria-hidden="true"><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span></div>
-              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ms-blue);text-transform:uppercase;letter-spacing:0.08em">Hands-On Cloud Practice</span>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ms-blue);text-transform:uppercase;letter-spacing:0.08em">Verified Cloud Practice</span>
             </div>
-            <h2 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-bright)">Looking for Google Cloud, Kubernetes &amp; AI Lab Proof?</h2>
-            <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0.3rem;max-width:600px">Guided GCP labs (API Gateway, GKE, Streaming Data Lakes, Vision &amp; Speech APIs) are listed transparently as verified credentials rather than custom projects.</p>
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-bright)">Google Cloud, Kubernetes &amp; AI Lab Architectures</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0.3rem;max-width:600px">Explore my verified Google Skills credentials (GKE, API Gateway, Streaming Data Lakes, Vision &amp; Speech APIs) complete with architecture modals.</p>
           </div>
           <a href="./badges.html" class="btn btn-rose">Inspect Cloud &amp; AI Badges &rarr;</a>
         </div>

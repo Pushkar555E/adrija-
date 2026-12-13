@@ -1,5 +1,5 @@
 /* =====================================================================
-   SHARED — Adrija Paul Portfolio (Nav, Footer, Skip Link, Reveal)
+   SHARED — Adrija Paul Portfolio (Nav, Theme Switcher, Footer, Reveal, Dialog)
    ===================================================================== */
 
 export const PROFILE_LINKS = {
@@ -8,7 +8,22 @@ export const PROFILE_LINKS = {
   googleSkills: 'https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032',
 };
 
+const THEME_KEY = 'adrija-theme';
+
+function applyTheme(theme, animate = false) {
+  const root = document.documentElement;
+  if (animate) root.classList.add('theme-transitioning');
+  root.dataset.theme = theme;
+  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  if (animate) setTimeout(() => root.classList.remove('theme-transitioning'), 300);
+}
+
 export function injectNav(activePage = '') {
+  const initial = document.documentElement.dataset.theme || 'dark';
+  applyTheme(initial, false);
+
   const nav = document.createElement('nav');
   nav.className = 'nav';
   nav.id = 'nav';
@@ -48,9 +63,15 @@ export function injectNav(activePage = '') {
         <span>Adrija</span>
       </a>
       <ul class="nav-links" id="navLinks">${linksHTML}</ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch light and dark theme" aria-pressed="${initial === 'light' ? 'true' : 'false'}">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
     <div class="mobile-menu" id="mobileMenu"><ul>${linksHTML}</ul></div>
   `;
@@ -64,6 +85,11 @@ export function injectNav(activePage = '') {
 
   document.body.prepend(nav);
   document.body.prepend(skip);
+
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
+    const next = (document.documentElement.dataset.theme === 'light') ? 'dark' : 'light';
+    applyTheme(next, true);
+  });
 
   const ham = document.getElementById('hamburger');
   const mob = document.getElementById('mobileMenu');
@@ -89,7 +115,7 @@ export function injectFooter() {
         <span style="font-size:0.78rem;color:var(--text-dim)">&times;</span>
         <div class="google-dots"><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span></div>
       </div>
-      <p class="footer-tagline">CST Diploma Student &middot; Cloud, AI &amp; Software Developer &middot; <span style="color:var(--ms-blue)">Microsoft</span> &amp; <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong> Learner</p>
+      <p class="footer-tagline">Cloud Infrastructure &middot; Applied AI &middot; Frontend Craft</p>
       <p class="footer-meta">&copy; 2026 Adrija Paul &middot; JIS School of Polytechnic, Kalyani</p>
       <div class="footer-links">
         <a href="${PROFILE_LINKS.googleSkills}" target="_blank" rel="noopener noreferrer">Google Skills</a>
@@ -100,6 +126,7 @@ export function injectFooter() {
       <div class="footer-brand-bar" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
+      <div class="footer-watermark" aria-hidden="true">Adrija Paul</div>
     </div>
   `;
   document.body.appendChild(footer);
@@ -143,4 +170,57 @@ export function initReveal() {
   els.forEach(el => obs.observe(el));
   window.addEventListener('scroll', checkVisible, { passive: true });
   requestAnimationFrame(checkVisible);
+}
+
+export function initSpecDialog(specsMap) {
+  const triggers = document.querySelectorAll('[data-spec]');
+  if (!triggers.length || !specsMap) return;
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'arch-dialog';
+  dlg.innerHTML = `
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <div class="dialog-kicker" id="dlgKicker"></div>
+          <h3 class="dialog-title" id="dlgTitle"></h3>
+        </div>
+        <button type="button" class="dialog-close" id="dlgClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="dialog-grid">
+        <div class="dialog-box"><h4>Architecture &amp; Stack</h4><p id="dlgStack"></p></div>
+        <div class="dialog-box"><h4>Security &amp; Boundaries</h4><p id="dlgSec"></p></div>
+      </div>
+      <ul class="dialog-list" id="dlgNotes"></ul>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:flex-end">
+        <a class="btn btn-rose" id="dlgLink" target="_blank" rel="noopener noreferrer">Verify Source &nearr;</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+
+  const closeBtn = dlg.querySelector('#dlgClose');
+  closeBtn.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  triggers.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = specsMap[btn.dataset.spec];
+      if (!data) return;
+      dlg.querySelector('#dlgKicker').textContent = data.kicker;
+      dlg.querySelector('#dlgTitle').textContent = data.title;
+      dlg.querySelector('#dlgStack').textContent = data.stack;
+      dlg.querySelector('#dlgSec').textContent = data.security;
+      const listEl = dlg.querySelector('#dlgNotes');
+      listEl.replaceChildren(...data.notes.map(n => {
+        const li = document.createElement('li');
+        li.textContent = n;
+        return li;
+      }));
+      const a = dlg.querySelector('#dlgLink');
+      a.href = data.href;
+      a.textContent = data.cta || 'Verify Source \u2197';
+      dlg.showModal();
+    });
+  });
 }
