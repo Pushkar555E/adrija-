@@ -109,7 +109,10 @@ export function injectFooter() {
   const footer = document.createElement('footer');
   footer.innerHTML = `
     <div class="footer-inner">
-      <div class="footer-logo">Adrija Paul</div>
+      <div style="display:inline-flex;align-items:center;gap:0.6rem">
+        <img src="/favicon-48x48.png" alt="Adrija Paul Logo" width="28" height="28" style="border-radius:8px;display:block" />
+        <div class="footer-logo">Adrija Paul</div>
+      </div>
       <div style="display:flex;gap:1rem;align-items:center;margin:0.25rem 0" aria-hidden="true">
         <div class="ms-squares" style="width:18px;height:18px"><span></span><span></span><span></span><span></span></div>
         <span style="font-size:0.78rem;color:var(--text-dim)">&times;</span>
