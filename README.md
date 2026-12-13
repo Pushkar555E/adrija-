@@ -1,6 +1,6 @@
 # Adrija Paul — Developer Portfolio
 
-Multi-page software & cloud portfolio for **Adrija Paul** (`https://adrija-nine.vercel.app/`), Computer Science & Technology Diploma student at **JIS School of Polytechnic, Kalyani** (`7.9/10 CGPA`) and Google Skills **Silver League (`89,876 pts`)** learner.
+Multi-page software & cloud portfolio for **Adrija Paul** (`https://adrija-paul.vercel.app/`), Computer Science & Technology Diploma student at **JIS School of Polytechnic, Kalyani** (`7.9/10 CGPA`) and Google Skills **Silver League (`89,876 pts`)** learner.
 
 ## Highlights
 
