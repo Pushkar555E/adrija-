@@ -1,40 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Adrija Paul — Official Developer Portfolio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Adrija Paul — Software, Cloud &amp; AI Developer">
   <defs>
-    <radialGradient id="bg-rose" cx="18%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#F43F8E" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#07090e" stop-opacity="0" />
+    <radialGradient id="bg-glow" cx="80%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="bg-blue" cx="84%" cy="25%" r="50%">
-      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#07090e" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="crest-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F43F8E" />
-      <stop offset="55%" stop-color="#C084FC" />
-      <stop offset="100%" stop-color="#4285F4" />
-    </linearGradient>
-    <linearGradient id="brand-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F25022" />
-      <stop offset="14%" stop-color="#7FBA00" />
-      <stop offset="28%" stop-color="#00A4EF" />
-      <stop offset="42%" stop-color="#FFB900" />
-      <stop offset="57%" stop-color="#4285F4" />
-      <stop offset="71%" stop-color="#EA4335" />
-      <stop offset="85%" stop-color="#FBBC05" />
-      <stop offset="100%" stop-color="#34A853" />
-    </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#07090e" />
-  <rect width="1200" height="630" fill="url(#bg-rose)" />
-  <rect width="1200" height="630" fill="url(#bg-blue)" />
-  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#0b0f17" fill-opacity="0.9" stroke="rgba(249,168,212,0.22)" stroke-width="2" />
+  <rect width="1200" height="630" fill="#09090b" />
+  <rect width="1200" height="630" fill="url(#bg-glow)" />
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#111216" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
   <g transform="translate(120, 128)">
-    <rect x="0" y="0" width="96" height="96" rx="24" fill="#07090e" stroke="url(#crest-grad)" stroke-width="3.5" />
-    <path d="M27 68 L44 26 H52 L69 68 H60 L48 37 L36 68 Z" fill="#ffffff" />
-    <path d="M38 53 H58" stroke="#F43F8E" stroke-width="4.5" stroke-linecap="round" />
+    <rect x="0" y="0" width="88" height="88" rx="20" fill="#09090b" stroke="#3b82f6" stroke-width="3" />
+    <path d="M25 63 L40 24 H48 L63 63 H54.8 L44 34 L33.2 63 Z" fill="#fafafa" />
+    <path d="M35 49 H53" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
   </g>
-  <text x="120" y="308" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-1.5">Adrija <tspan fill="#F43F8E">Paul</tspan></text>
-  <text x="120" y="370" fill="#b4c0d4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="500">CST Diploma Student · Software, Cloud &amp; AI Developer</text>
-  <text x="120" y="424" fill="#8896ae" font-family="JetBrains Mono, Consolas, monospace" font-size="22">JIS School of Polytechnic · Google Skills Silver League (89,876 pts)</text>
-  <rect x="120" y="486" width="360" height="6" rx="3" fill="url(#brand-bar)" />
+  <text x="120" y="304" fill="#fafafa" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-1.5">Adrija <tspan fill="#93c5fd">Paul</tspan></text>
+  <text x="120" y="366" fill="#a1a1aa" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="500">CST Student · Software, Cloud &amp; Web Developer</text>
+  <text x="120" y="420" fill="#71717a" font-family="JetBrains Mono, Consolas, monospace" font-size="21">JIS School of Polytechnic · Google Skills Silver League (89,876 pts)</text>
+  <rect x="120" y="486" width="32" height="4" rx="2" fill="#F25022" />
+  <rect x="156" y="486" width="32" height="4" rx="2" fill="#7FBA00" />
+  <rect x="192" y="486" width="32" height="4" rx="2" fill="#00A4EF" />
+  <rect x="228" y="486" width="32" height="4" rx="2" fill="#FFB900" />
+  <rect x="272" y="486" width="32" height="4" rx="2" fill="#4285F4" />
+  <rect x="308" y="486" width="32" height="4" rx="2" fill="#EA4335" />
+  <rect x="344" y="486" width="32" height="4" rx="2" fill="#FBBC05" />
+  <rect x="380" y="486" width="32" height="4" rx="2" fill="#34A853" />
 </svg>

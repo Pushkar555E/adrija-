@@ -17,7 +17,7 @@ function applyTheme(theme, animate = false) {
   try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
   const btn = document.getElementById('themeToggle');
   if (btn) btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-  if (animate) setTimeout(() => root.classList.remove('theme-transitioning'), 300);
+  if (animate) setTimeout(() => root.classList.remove('theme-transitioning'), 280);
 }
 
 export function injectNav(activePage = '') {
@@ -48,12 +48,9 @@ export function injectNav(activePage = '') {
   ).join('');
 
   const logoSVG = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-    <defs>
-      <linearGradient id="nav-ap-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F43F8E"/><stop offset="55%" stop-color="#C084FC"/><stop offset="100%" stop-color="#4285F4"/></linearGradient>
-    </defs>
-    <rect x="2" y="2" width="60" height="60" rx="16" fill="#07090e" stroke="url(#nav-ap-g)" stroke-width="3"/>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#09090b" stroke="#3b82f6" stroke-width="2.5"/>
     <path d="M18 44 L29 18 H35 L46 44 H39.6 L32 24.8 L24.4 44 Z" fill="#ffffff"/>
-    <path d="M25.5 34.5 H38.5" stroke="#F43F8E" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M25.5 34.5 H38.5" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/>
   </svg>`;
 
   nav.innerHTML = `
@@ -110,15 +107,15 @@ export function injectFooter() {
   footer.innerHTML = `
     <div class="footer-inner">
       <div style="display:inline-flex;align-items:center;gap:0.6rem">
-        <img src="/favicon-48x48.png" alt="Adrija Paul Logo" width="28" height="28" style="border-radius:8px;display:block" />
+        <img src="/favicon-48x48.png" alt="Adrija Paul Logo" width="26" height="26" style="border-radius:6px;display:block" />
         <div class="footer-logo">Adrija Paul</div>
       </div>
-      <div style="display:flex;gap:1rem;align-items:center;margin:0.25rem 0" aria-hidden="true">
-        <div class="ms-squares" style="width:18px;height:18px"><span></span><span></span><span></span><span></span></div>
-        <span style="font-size:0.78rem;color:var(--text-dim)">&times;</span>
-        <div class="google-dots"><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span><span style="width:8px;height:8px"></span></div>
+      <div style="display:flex;gap:1rem;align-items:center;margin:0.2rem 0" aria-hidden="true">
+        <div class="ms-squares" style="width:16px;height:16px"><span></span><span></span><span></span><span></span></div>
+        <span style="font-size:0.75rem;color:var(--text-dim)">&times;</span>
+        <div class="google-dots"><span style="width:7px;height:7px"></span><span style="width:7px;height:7px"></span><span style="width:7px;height:7px"></span><span style="width:7px;height:7px"></span></div>
       </div>
-      <p class="footer-tagline">Cloud Infrastructure &middot; Applied AI &middot; Frontend Craft</p>
+      <p class="footer-tagline">Cloud Infrastructure &middot; Applied AI &middot; Frontend Engineering</p>
       <p class="footer-meta">&copy; 2026 Adrija Paul &middot; JIS School of Polytechnic, Kalyani</p>
       <div class="footer-links">
         <a href="${PROFILE_LINKS.googleSkills}" target="_blank" rel="noopener noreferrer">Google Skills</a>
@@ -129,7 +126,6 @@ export function injectFooter() {
       <div class="footer-brand-bar" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-      <div class="footer-watermark" aria-hidden="true">Adrija Paul</div>
     </div>
   `;
   document.body.appendChild(footer);
@@ -196,7 +192,7 @@ export function initSpecDialog(specsMap) {
       </div>
       <ul class="dialog-list" id="dlgNotes"></ul>
       <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:flex-end">
-        <a class="btn btn-rose" id="dlgLink" target="_blank" rel="noopener noreferrer">Verify Source &nearr;</a>
+        <a class="btn btn-primary" id="dlgLink" target="_blank" rel="noopener noreferrer">Verify Source &nearr;</a>
       </div>
     </div>
   `;

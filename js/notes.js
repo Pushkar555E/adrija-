@@ -99,7 +99,7 @@ function renderArticle(key) {
   pre.appendChild(code);
 
   const label = document.createElement('div');
-  label.style.cssText = 'font-family:var(--font-mono);font-size:0.7rem;color:var(--ms-blue);text-transform:uppercase;margin-bottom:0.45rem';
+  label.style.cssText = 'font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-soft);text-transform:uppercase;margin-bottom:0.45rem';
   label.textContent = 'Key Takeaways';
 
   const ul = document.createElement('ul');

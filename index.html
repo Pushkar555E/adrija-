@@ -47,7 +47,7 @@
         "isPartOf": { "@id": "https://adrija-paul.vercel.app/#website" },
         "mainEntity": { "@id": "https://adrija-paul.vercel.app/#person" },
         "dateCreated": "2026-12-05T10:00:00+05:30",
-        "dateModified": "2026-12-28T22:00:00+05:30"
+        "dateModified": "2026-12-28T22:25:00+05:30"
       },
       {
         "@type": "Person",
@@ -86,39 +86,31 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
   <main id="main-content">
 
-    <!-- ══ 1. HERO (DOT MATRIX + EDITORIAL TYPOGRAPHY + BENTO) ══ -->
+    <!-- ══ 1. HERO ══ -->
     <section id="home-hero">
       <div class="hero-dot-grid" aria-hidden="true"></div>
-      <div class="hero-watermark" aria-hidden="true">Adrija</div>
 
       <div class="container">
         <div class="hero-bento">
           <div>
-            <div class="hero-badge">
-              <div class="ms-squares" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <span>CST Diploma &middot; JIS Polytechnic</span>
-              <span style="color:var(--text-dim)">&middot;</span>
-              <div class="google-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <span>Silver League &middot; 89,876 pts</span>
-            </div>
+            <div class="hero-badge">CST Diploma &middot; JIS School of Polytechnic, Kalyani</div>
 
             <p class="hero-greeting">Hello, I&rsquo;m</p>
-            <h1 class="hero-name">Adrija <span class="serif-accent">Paul</span></h1>
+            <h1 class="hero-name">Adrija Paul</h1>
             <p class="hero-tagline">
-              Computer Science &amp; Technology student building accessible web interfaces and cloud-ready software across Google Cloud, Kubernetes, BigQuery, and Generative AI APIs.
+              Computer Science &amp; Technology student building reliable web applications and practicing Google Cloud infrastructure, Kubernetes, BigQuery pipelines, and Generative AI APIs.
             </p>
 
             <div class="hero-actions">
-              <a href="./pages/badges.html" class="btn btn-rose">Explore Cloud Credentials &rarr;</a>
-              <a href="./pages/projects.html" class="btn btn-google">View Builds</a>
-              <a href="./pages/contact.html" class="btn btn-ghost">Contact</a>
+              <a href="./pages/projects.html" class="btn btn-primary">View Code &amp; Tools &rarr;</a>
+              <a href="./pages/badges.html" class="btn btn-ghost">Cloud Credentials</a>
             </div>
 
             <div class="hero-socials">
@@ -134,21 +126,21 @@
                 <span>Current Focus</span>
                 <span class="currently-live">Open to Internships</span>
               </div>
-              <h3>Cloud Infrastructure, AI APIs &amp; Frontend Systems</h3>
-              <p>Turning Level 3 specializations in Generative AI, Terraform Essentials, and Kubernetes into shipped open-source TypeScript &amp; web builds.</p>
+              <h3>Cloud Infrastructure, AI APIs &amp; Web Systems</h3>
+              <p>Translating Level 3 tracks in Generative AI, Terraform Essentials, and Kubernetes into shipped client-side tools and documented cloud study notes.</p>
             </div>
 
             <div class="hero-bento-stats">
-              <div class="stat" style="--stat-color:var(--g-blue)">
-                <span class="stat-num" data-count="89876" data-suffix="">0</span>
-                <span class="stat-label">Google Skills Points</span>
+              <div class="stat">
+                <span class="stat-num">89,876</span>
+                <span class="stat-label">Google Skills Pts</span>
               </div>
-              <div class="stat" style="--stat-color:var(--rose)">
-                <span class="stat-num" data-count="10" data-suffix="+">0+</span>
-                <span class="stat-label">Verified GCP Badges</span>
+              <div class="stat">
+                <span class="stat-num">10+</span>
+                <span class="stat-label">Verified Badges</span>
               </div>
-              <div class="stat" style="--stat-color:var(--ms-blue)">
-                <span class="stat-num" data-count="3" data-suffix="">0</span>
+              <div class="stat">
+                <span class="stat-num">3</span>
                 <span class="stat-label">Level 3 Tracks</span>
               </div>
             </div>
@@ -157,34 +149,12 @@
       </div>
     </section>
 
-    <!-- ══ 2. MARQUEE TICKER ══ -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">GOOGLE CLOUD PLATFORM <span class="m-diamond" style="color:var(--g-blue)">&#9670;</span></span>
-        <span class="marquee-item">GENERATIVE AI &amp; GEMINI <span class="m-diamond" style="color:var(--rose)">&#9670;</span></span>
-        <span class="marquee-item">KUBERNETES &amp; API GATEWAY <span class="m-diamond" style="color:var(--ms-blue)">&#9670;</span></span>
-        <span class="marquee-item">BIGQUERY &amp; DATA LAKES <span class="m-diamond" style="color:var(--g-green)">&#9670;</span></span>
-        <span class="marquee-item">TERRAFORM ESSENTIALS <span class="m-diamond" style="color:var(--ms-yellow)">&#9670;</span></span>
-        <span class="marquee-item">VISION &amp; SPEECH APIS <span class="m-diamond" style="color:var(--g-red)">&#9670;</span></span>
-        <span class="marquee-item">DEVSECOPS &amp; IAM <span class="m-diamond" style="color:var(--ms-green)">&#9670;</span></span>
-        <span class="marquee-item">RESPONSIVE FRONTEND <span class="m-diamond" style="color:var(--ms-red)">&#9670;</span></span>
-        <span class="marquee-item">GOOGLE CLOUD PLATFORM <span class="m-diamond" style="color:var(--g-blue)">&#9670;</span></span>
-        <span class="marquee-item">GENERATIVE AI &amp; GEMINI <span class="m-diamond" style="color:var(--rose)">&#9670;</span></span>
-        <span class="marquee-item">KUBERNETES &amp; API GATEWAY <span class="m-diamond" style="color:var(--ms-blue)">&#9670;</span></span>
-        <span class="marquee-item">BIGQUERY &amp; DATA LAKES <span class="m-diamond" style="color:var(--g-green)">&#9670;</span></span>
-        <span class="marquee-item">TERRAFORM ESSENTIALS <span class="m-diamond" style="color:var(--ms-yellow)">&#9670;</span></span>
-        <span class="marquee-item">VISION &amp; SPEECH APIS <span class="m-diamond" style="color:var(--g-red)">&#9670;</span></span>
-        <span class="marquee-item">DEVSECOPS &amp; IAM <span class="m-diamond" style="color:var(--ms-green)">&#9670;</span></span>
-        <span class="marquee-item">RESPONSIVE FRONTEND <span class="m-diamond" style="color:var(--ms-red)">&#9670;</span></span>
-      </div>
-    </div>
-
-    <!-- ══ 3. ASYMMETRIC EDITORIAL SPLIT (SPEC SIDEBAR + 3 PILLARS) ══ -->
+    <!-- ══ 2. ENGINEERING PROFILE ══ -->
     <section class="section">
       <div class="container">
         <div class="editorial-split">
           <aside class="sidebar-specs reveal">
-            <div class="section-eyebrow" style="color:var(--rose)">01 // Engineering Profile</div>
+            <div class="section-eyebrow">01 // Engineering Profile</div>
             <div class="spec-row">
               <div class="spec-key">Institution</div>
               <div class="spec-val">JIS School of Polytechnic, Kalyani</div>
@@ -194,8 +164,8 @@
               <div class="spec-val">Diploma in CST &middot; 7.9/10 CGPA</div>
             </div>
             <div class="spec-row">
-              <div class="spec-key">Cloud League</div>
-              <div class="spec-val">Silver League &middot; 89,876 Points</div>
+              <div class="spec-key">Cloud Track</div>
+              <div class="spec-val">Google Skills Silver League</div>
             </div>
             <div class="spec-row" style="border-bottom:none">
               <div class="spec-key">Core Stack</div>
@@ -205,21 +175,21 @@
 
           <div>
             <p class="editorial-lead reveal">
-              I combine hands-on <strong>Google Cloud infrastructure and AI fluency</strong> with disciplined frontend architecture &mdash; organizing complex backend capabilities into interfaces that feel calm, readable, and effortless on any screen.
+              I focus on the intersection of <strong>dependable cloud infrastructure</strong> and <strong>accessible frontend engineering</strong> &mdash; shipping lightweight interfaces backed by hands-on experience in Kubernetes, API Gateway, BigQuery, and Terraform.
             </p>
 
             <div class="pillars-3-grid reveal">
-              <div class="pillar-card" style="--pillar-color:var(--g-blue)">
+              <div class="pillar-card">
                 <div class="pillar-kicker">01</div>
                 <div class="pillar-title">Cloud &amp; IaC Foundations</div>
                 <p class="pillar-desc">Provisioning VPC networks, IAM boundaries, GKE workloads, and reproducible Terraform modules.</p>
               </div>
-              <div class="pillar-card" style="--pillar-color:var(--rose)">
+              <div class="pillar-card">
                 <div class="pillar-kicker">02</div>
                 <div class="pillar-title">Applied AI &amp; Data APIs</div>
                 <p class="pillar-desc">Building inference pipelines with Gemini, Vision, Speech-to-Text, and streaming BigQuery data lakes.</p>
               </div>
-              <div class="pillar-card" style="--pillar-color:var(--ms-blue)">
+              <div class="pillar-card">
                 <div class="pillar-kicker">03</div>
                 <div class="pillar-title">Structured Web Delivery</div>
                 <p class="pillar-desc">Writing modular HTML/CSS/JS architectures verified for accessibility, SEO, and 360px responsiveness.</p>
@@ -230,38 +200,73 @@
       </div>
     </section>
 
-    <!-- ══ 4. GIANT SPOTLIGHT METRIC + CLOUD LABS SHOWCASE ══ -->
+    <!-- ══ 3. SELECTED BUILDS & LIVE TOOLS ══ -->
     <section class="section section-alt">
+      <div class="container">
+        <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <div>
+            <div class="section-eyebrow">02 // Interactive Builds &amp; Writing</div>
+            <h2 class="section-title">Selected Work</h2>
+          </div>
+          <a href="./pages/projects.html" class="btn btn-ghost">All Builds &amp; Specs &rarr;</a>
+        </div>
+
+        <div class="home-work-grid reveal">
+          <div class="glass-card home-work-card">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft)">LIVE WEB APP</div>
+            <h3>Skincare Active Checker</h3>
+            <p>Interactive AM/PM compatibility engine evaluating 12 actives across 11 rules to catch formulation conflicts and order skincare steps.</p>
+            <div style="margin-top:auto"><a href="./pages/active-checker.html" class="plink plink-primary">Launch App &rarr;</a></div>
+          </div>
+
+          <div class="glass-card home-work-card">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft)">ENGINEERING NOTES</div>
+            <h3>Cloud &amp; Architecture Log</h3>
+            <p>Technical reference notes on GCP API Gateway OpenAPI security, BigQuery streaming data lakes, and dual-theme CSS systems.</p>
+            <div style="margin-top:auto"><a href="./pages/notes.html" class="plink plink-ghost">Read Study Notes &rarr;</a></div>
+          </div>
+
+          <div class="glass-card home-work-card">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft)">WEB SYSTEM</div>
+            <h3>Portfolio &amp; Credential Platform</h3>
+            <p>Vite multi-page showcase with native specification dialogs, domain-filtered GCP badges, and pre-paint Dark/Light theming.</p>
+            <div style="margin-top:auto"><a href="./pages/projects.html" class="plink plink-ghost">Inspect Architecture &rarr;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 4. CLOUD LABS SUMMARY ══ -->
+    <section class="section">
       <div class="container">
         <div class="spotlight-grid">
           <div class="reveal">
-            <div class="section-eyebrow" style="color:var(--g-blue)">02 // Verified Cloud Standing</div>
-            <h2 class="section-title">Proven labs.<br />Real <span class="serif-accent">craft.</span></h2>
-            <div class="giant-metric">89,876</div>
-            <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.5rem;max-width:440px">
-              Points earned in the Google Skills Silver League across 10+ practical skill badges and three advanced Level 3 tracks in Generative AI, Developer Essentials, and Terraform.
+            <div class="section-eyebrow">03 // Verified Cloud Standing</div>
+            <h2 class="section-title">Silver League &middot; 89,876 Points</h2>
+            <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;margin:1rem 0 1.5rem;max-width:440px">
+              Earned through 10+ practical Google Cloud skill badges and three Level 3 pathways across Generative AI, Developer Essentials, and Terraform.
             </p>
-            <a href="./pages/badges.html" class="btn btn-rose">Inspect All Credentials &rarr;</a>
+            <a href="./pages/badges.html" class="btn btn-primary">Inspect Credentials &rarr;</a>
           </div>
 
           <div class="spotlight-cards-2col reveal">
-            <div class="glass-card" style="padding:1.4rem;border-top:2px solid var(--ms-blue)">
-              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ms-blue);margin-bottom:0.4rem">CONTAINERS</div>
+            <div class="glass-card" style="padding:1.35rem">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft);margin-bottom:0.4rem">CONTAINERS</div>
               <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--text-bright);margin-bottom:0.35rem">Kubernetes on GCP</h3>
               <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5">Artifact Registry images, GKE deployments, load balancing, and rolling updates.</p>
             </div>
-            <div class="glass-card" style="padding:1.4rem;border-top:2px solid var(--rose)">
-              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--rose);margin-bottom:0.4rem">APIS &amp; SERVERLESS</div>
+            <div class="glass-card" style="padding:1.35rem">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft);margin-bottom:0.4rem">APIS &amp; SERVERLESS</div>
               <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--text-bright);margin-bottom:0.35rem">API Gateway Security</h3>
               <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5">OpenAPI gateway routing, Cloud Functions backends, and key-scoped authentication.</p>
             </div>
-            <div class="glass-card" style="padding:1.4rem;border-top:2px solid var(--g-green)">
-              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--g-green);margin-bottom:0.4rem">DATA ENGINEERING</div>
+            <div class="glass-card" style="padding:1.35rem">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft);margin-bottom:0.4rem">DATA ENGINEERING</div>
               <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--text-bright);margin-bottom:0.35rem">Streaming Data Lakes</h3>
               <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5">Pub/Sub event streams processed via Dataflow into Cloud Storage &amp; BigQuery.</p>
             </div>
-            <div class="glass-card" style="padding:1.4rem;border-top:2px solid var(--g-red)">
-              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--g-red);margin-bottom:0.4rem">DEVSECOPS</div>
+            <div class="glass-card" style="padding:1.35rem">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-soft);margin-bottom:0.4rem">DEVSECOPS</div>
               <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--text-bright);margin-bottom:0.35rem">Zero-Trust Cloud VPCs</h3>
               <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5">Binary Authorization image checks, IAP SSH tunneling, and private subnet rules.</p>
             </div>
@@ -270,95 +275,59 @@
       </div>
     </section>
 
-    <!-- ══ 5. SELECTED BUILDS & LIVE TOOLS ══ -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem">
-          <div>
-            <div class="section-eyebrow" style="color:var(--g-green)">03 // Interactive Builds &amp; Writing</div>
-            <h2 class="section-title">What I&rsquo;ve <span class="serif-accent">built.</span></h2>
-          </div>
-          <a href="./pages/projects.html" class="btn btn-ghost">All Code &amp; Builds &rarr;</a>
-        </div>
-
-        <div class="home-work-grid reveal">
-          <div class="glass-card home-work-card" style="--hw-accent:var(--rose)">
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--rose)">LIVE WEB APP</div>
-            <h3>Skincare Active Checker</h3>
-            <p>Interactive AM/PM compatibility engine evaluating 12 cosmetic actives to catch formulation conflicts and sort skincare steps.</p>
-            <div style="margin-top:auto"><a href="./pages/active-checker.html" class="plink plink-primary">Launch Live App &rarr;</a></div>
-          </div>
-
-          <div class="glass-card home-work-card" style="--hw-accent:var(--ms-blue)">
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ms-blue)">ENGINEERING NOTES</div>
-            <h3>Cloud &amp; Architecture Log</h3>
-            <p>Technical reference notes on GCP API Gateway OpenAPI security, BigQuery streaming data lakes, and dual-theme CSS systems.</p>
-            <div style="margin-top:auto"><a href="./pages/notes.html" class="plink plink-ms">Read Study Notes &rarr;</a></div>
-          </div>
-
-          <div class="glass-card home-work-card" style="--hw-accent:var(--g-blue)">
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--g-blue)">CREDENTIAL PLATFORM</div>
-            <h3>Portfolio &amp; Badge System</h3>
-            <p>Vite multi-page showcase with native specification dialogs, domain-filtered GCP credentials, and zero-flash theming.</p>
-            <div style="margin-top:auto"><a href="./pages/projects.html" class="plink plink-ghost">Inspect Architecture &rarr;</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ 6. TWO ECOSYSTEMS (MICROSOFT × GOOGLE) ══ -->
+    <!-- ══ 5. ECOSYSTEM INFLUENCES (MICROSOFT × GOOGLE) ══ -->
     <section class="section section-alt">
       <div class="container">
-        <div class="reveal" style="text-align:center;max-width:660px;margin:0 auto">
-          <div class="section-eyebrow" style="color:var(--ms-blue);justify-content:center">04 // Engineering Influences</div>
-          <h2 class="section-title">Two Ecosystems. <span class="serif-accent">One Standard.</span></h2>
-          <p class="section-sub" style="margin:0.65rem auto 0">Inspired by Microsoft&rsquo;s developer workflow precision and Google&rsquo;s cloud, data, and AI platform standards.</p>
+        <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto">
+          <div class="section-eyebrow" style="justify-content:center">04 // Ecosystem Alignment</div>
+          <h2 class="section-title">Microsoft Craft &amp; Google Cloud</h2>
+          <p class="section-sub" style="margin:0.65rem auto 0">Developer tooling discipline inspired by Microsoft alongside Google&rsquo;s cloud, data, and AI platform standards.</p>
         </div>
 
         <div class="dual-loyalties-grid reveal">
-          <div class="glass-card ecosystem-card" style="border-top:2px solid var(--ms-blue)">
+          <div class="glass-card ecosystem-card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-              <div class="ms-squares" style="width:26px;height:26px;gap:3px" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ms-squares" style="width:22px;height:22px;gap:2.5px" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               <span class="ptag">Developer Workflow</span>
             </div>
-            <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-bright)">Microsoft Craft</h3>
-            <p>Clean VS Code development workflows, structured GitHub collaboration, modular CSS design tokens, and responsive front-end engineering.</p>
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-bright)">Microsoft Ecosystem</h3>
+            <p>Structured VS Code workflows, GitHub version control, modular CSS design tokens, and responsive front-end engineering.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
-              <span class="ptag" style="border-color:rgba(0,164,239,0.35);color:var(--ms-blue)">VS Code</span>
-              <span class="ptag" style="border-color:rgba(242,80,34,0.35);color:var(--ms-red)">GitHub</span>
-              <span class="ptag" style="border-color:rgba(127,186,0,0.35);color:var(--ms-green)">Modular UI</span>
-              <span class="ptag" style="border-color:rgba(255,185,0,0.35);color:var(--ms-yellow)">TypeScript Track</span>
+              <span class="ptag">VS Code</span>
+              <span class="ptag">GitHub</span>
+              <span class="ptag">TypeScript Track</span>
+              <span class="ptag">Modular UI</span>
             </div>
           </div>
 
-          <div class="glass-card ecosystem-card" style="border-top:2px solid var(--g-blue)">
+          <div class="glass-card ecosystem-card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-              <div class="google-dots" aria-hidden="true"><span style="width:11px;height:11px"></span><span style="width:11px;height:11px"></span><span style="width:11px;height:11px"></span><span style="width:11px;height:11px"></span></div>
-              <span class="ptag">Silver League &middot; 89,876 pts</span>
+              <div class="google-dots" aria-hidden="true"><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span><span style="width:9px;height:9px"></span></div>
+              <span class="ptag">Silver League</span>
             </div>
-            <h3 style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-bright)">Google Cloud &amp; AI</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-bright)">Google Cloud &amp; AI</h3>
             <p>Hands-on platform experience across Gemini Generative AI, BigQuery analytics, Kubernetes, API Gateway, and Terraform Essentials.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
-              <span class="ptag" style="border-color:rgba(66,133,244,0.35);color:var(--g-blue)">Generative AI</span>
-              <span class="ptag" style="border-color:rgba(52,168,83,0.35);color:var(--g-green)">BigQuery</span>
-              <span class="ptag" style="border-color:rgba(251,188,5,0.35);color:var(--ms-yellow)">Kubernetes</span>
-              <span class="ptag" style="border-color:rgba(234,67,53,0.35);color:var(--g-red)">Cloud Security</span>
+              <span class="ptag">Generative AI</span>
+              <span class="ptag">BigQuery</span>
+              <span class="ptag">Kubernetes</span>
+              <span class="ptag">Cloud Security</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ 7. EDITORIAL CLOSING CTA ══ -->
+    <!-- ══ 6. CLOSING CTA ══ -->
     <section class="section">
-      <div class="container" style="text-align:center;max-width:740px">
+      <div class="container" style="text-align:center;max-width:680px">
         <div class="reveal">
-          <div class="section-eyebrow" style="color:var(--rose);justify-content:center">05 // Next Step</div>
-          <h2 class="section-title">Open to Software &amp; <span class="serif-accent">Cloud</span> Internships</h2>
-          <blockquote class="about-quote" style="text-align:left">&ldquo;Good engineering balances dependable cloud infrastructure underneath with calm, human clarity on the surface.&rdquo;</blockquote>
-          <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;margin-top:1.75rem">
-            <a href="./pages/projects.html" class="btn btn-rose">Inspect Code &amp; Architecture &rarr;</a>
-            <a href="./pages/contact.html" class="btn btn-ghost">Connect Directly</a>
+          <div class="section-eyebrow" style="justify-content:center">05 // Availability</div>
+          <h2 class="section-title">Open to Software &amp; Cloud Internships</h2>
+          <p style="font-size:0.96rem;color:var(--text-muted);margin:0.85rem auto 1.65rem;max-width:540px">Available for engineering internships, cloud/AI student collaborations, and open-source frontend teams.</p>
+          <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap">
+            <a href="./pages/projects.html" class="btn btn-primary">Explore Code &amp; Tools &rarr;</a>
+            <a href="./pages/contact.html" class="btn btn-ghost">Get in Touch</a>
           </div>
         </div>
       </div>
