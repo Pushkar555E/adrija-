@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" width="180" height="48" role="img" aria-label="Adrija Paul Brand Logo">
-  <rect x="2" y="4" width="40" height="40" rx="10" fill="#09090b" stroke="#3b82f6" stroke-width="2" />
-  <path d="M12.5 31.5 L20 14.5 H24 L31.5 31.5 H27.2 L22 19.2 L16.8 31.5 Z" fill="#fafafa" />
-  <path d="M17.6 25.4 H26.4" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" />
-  <text x="54" y="27" fill="#fafafa" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.4">Adrija Paul</text>
-  <text x="54" y="40" fill="#a1a1aa" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">CLOUD · AI · WEB</text>
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#06070a" stroke="#4285F4" stroke-width="2" />
+  <path d="M12.5 31.5 L20 14.5 H24 L31.5 31.5 H27.2 L22 19.2 L16.8 31.5 Z" fill="#ffffff" />
+  <path d="M17.6 25.4 H26.4" stroke="#4285F4" stroke-width="2.4" stroke-linecap="round" />
+  <text x="54" y="27" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.4">Adrija Paul</text>
+  <text x="54" y="40" fill="#8b97b0" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.2">CLOUD · AI · WEB</text>
 </svg>

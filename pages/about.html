@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -48,15 +48,16 @@
             <div class="glass-card profile-card">
               <div class="profile-monogram" aria-hidden="true">
                 <svg viewBox="0 0 64 64" width="84" height="84">
-                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#09090b" stroke="#3b82f6" stroke-width="2.5"/>
-                  <path d="M18 44 L29 18 H35 L46 44 H39.6 L32 24.8 L24.4 44 Z" fill="#fafafa"/>
-                  <path d="M25.5 34.5 H38.5" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/>
+                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#06070a" stroke="#4285F4" stroke-width="2.5"/>
+                  <path d="M18 44 L29 18 H35 L46 44 H39.6 L32 24.8 L24.4 44 Z" fill="#ffffff"/>
+                  <path d="M25.5 34.5 H38.5" stroke="#4285F4" stroke-width="3.2" stroke-linecap="round"/>
                 </svg>
               </div>
-              <div style="display:flex;justify-content:center;gap:0.75rem;align-items:center;margin-bottom:0.85rem" aria-hidden="true">
+              <div style="display:flex;justify-content:center;gap:0.75rem;align-items:center;margin-bottom:0.65rem" aria-hidden="true">
                 <div class="ms-squares"><span></span><span></span><span></span><span></span></div>
                 <div class="google-dots"><span></span><span></span><span></span><span></span></div>
               </div>
+              <div class="profile-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
               <div style="font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:var(--text-bright)">Adrija Paul</div>
               <div style="font-size:0.84rem;color:var(--accent-soft);margin-top:0.2rem">CST Diploma Student &middot; Developer</div>
 
@@ -106,23 +107,23 @@
         </div>
 
         <div class="values-grid reveal">
-          <div class="glass-card fact-card">
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-soft);margin-bottom:0.5rem">01 / PROOF FIRST</div>
+          <div class="glass-card fact-card" style="--pillar-color: var(--g-blue)">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--g-blue);margin-bottom:0.5rem">01 / PROOF FIRST</div>
             <h3 style="font-family:var(--font-display);font-size:1.02rem;color:var(--text-bright);margin-bottom:0.35rem">Hands-On Verification</h3>
             <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55">Back cloud and AI claims with verifiable labs and open repositories.</p>
           </div>
-          <div class="glass-card fact-card">
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-soft);margin-bottom:0.5rem">02 / STRUCTURE</div>
+          <div class="glass-card fact-card" style="--pillar-color: var(--g-red)">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--g-red);margin-bottom:0.5rem">02 / STRUCTURE</div>
             <h3 style="font-family:var(--font-display);font-size:1.02rem;color:var(--text-bright);margin-bottom:0.35rem">Clean Systems</h3>
             <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55">Design tokens, semantic landmarks, and zero unnecessary framework weight.</p>
           </div>
-          <div class="glass-card fact-card">
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-soft);margin-bottom:0.5rem">03 / SECURITY</div>
+          <div class="glass-card fact-card" style="--pillar-color: var(--g-yellow)">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--g-yellow);margin-bottom:0.5rem">03 / SECURITY</div>
             <h3 style="font-family:var(--font-display);font-size:1.02rem;color:var(--text-bright);margin-bottom:0.35rem">Safe Defaults</h3>
             <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55">Least-privilege IAM, private VPC routing, and DevSecOps container hygiene.</p>
           </div>
-          <div class="glass-card fact-card">
-            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-soft);margin-bottom:0.5rem">04 / CLARITY</div>
+          <div class="glass-card fact-card" style="--pillar-color: var(--g-green)">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--g-green);margin-bottom:0.5rem">04 / CLARITY</div>
             <h3 style="font-family:var(--font-display);font-size:1.02rem;color:var(--text-bright);margin-bottom:0.35rem">Responsive Polish</h3>
             <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.55">Readable dual-theme contrast from widescreen monitors to 360px phones.</p>
           </div>
