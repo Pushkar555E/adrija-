@@ -13,7 +13,7 @@ initSpecDialog({
     stack: 'Vite 8 Multi-Page Rollup, Vanilla ES Modules, Tokenized CSS (Dark/Light), JSON-LD @graph',
     security: 'Zero third-party trackers, rel="noopener noreferrer" outbound isolation, ARIA controls',
     notes: [
-      'Dual-theme engine (Obsidian Silk-Rose & Warm Pearl) initialized pre-paint to prevent theme flash.',
+      'Dual-theme Zinc Dark & Slate Light engine initialized pre-paint to prevent theme flash.',
       'Modular shared navigation, native <dialog> spec inspector, and domain-filtered GCP credentials.',
       'Full WebSite, ProfilePage, and Person structured data paired with PNG/ICO favicons and OG sharing image.'
     ],
