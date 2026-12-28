@@ -6,6 +6,21 @@ injectNav('contact');
 injectFooter();
 initReveal();
 
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.copy;
+    if (!val) return;
+    navigator.clipboard?.writeText(val).catch(() => {});
+    const prev = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = prev;
+      btn.classList.remove('copied');
+    }, 1800);
+  });
+});
+
 const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
 

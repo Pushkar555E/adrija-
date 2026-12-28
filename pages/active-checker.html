@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skincare Active Checker &mdash; Adrija Paul</title>
+  <meta name="description" content="Interactive Skincare Active Ingredient Conflict Checker &amp; AM/PM Routine Scheduler built by Adrija Paul." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://adrija-paul.vercel.app/pages/active-checker.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adrija Paul" />
+  <meta property="og:url" content="https://adrija-paul.vercel.app/pages/active-checker.html" />
+  <meta property="og:title" content="Skincare Active Checker &amp; Routine Scheduler &mdash; Adrija Paul" />
+  <meta property="og:description" content="Check active skincare ingredient conflicts, cautions, and synergistic AM/PM pairings in real time." />
+  <meta property="og:image" content="https://adrija-paul.vercel.app/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adrija-paul.vercel.app/og-card.png" />
+  <script>try{var t=localStorage.getItem('adrija-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adrija Paul","item":"https://adrija-paul.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://adrija-paul.vercel.app/pages/projects.html"},{"@type":"ListItem","position":3,"name":"Skincare Active Checker","item":"https://adrija-paul.vercel.app/pages/active-checker.html"}]}</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <main class="page-wrap" id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-eyebrow" style="color:var(--rose)">Live Web App // Active Compatibility Engine</div>
+        <h1 class="page-hero-title">Skincare Active <span class="serif-accent">Checker</span></h1>
+        <p class="page-hero-sub">Select active ingredients for your morning (AM) or evening (PM) routine to detect formulation conflicts, UV photosensitivity gaps, and barrier-friendly pairings.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="checker-grid">
+
+          <!-- Left: Builder Panel -->
+          <div class="glass-card checker-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+              <div class="slot-tabs" role="tablist" aria-label="Routine time of day">
+                <button type="button" class="slot-tab active" data-slot="pm" role="tab" aria-selected="true">PM Evening</button>
+                <button type="button" class="slot-tab" data-slot="am" role="tab" aria-selected="false">AM Morning</button>
+              </div>
+              <button type="button" class="filter-pill" id="checkerClear">Reset Routine</button>
+            </div>
+
+            <div class="preset-row" aria-label="Quick presets">
+              <button type="button" class="filter-pill" data-preset="barrier">Preset: Barrier Repair</button>
+              <button type="button" class="filter-pill" data-preset="acne">Preset: Acne Control</button>
+              <button type="button" class="filter-pill" data-preset="bright">Preset: Brightening AM</button>
+            </div>
+
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em">
+              Toggle Active Ingredients (<span id="selectedCount">0</span> selected)
+            </div>
+
+            <div class="active-chip-grid" id="activeGrid"></div>
+          </div>
+
+          <!-- Right: Live Diagnostics & Ordered Steps -->
+          <div class="glass-card checker-panel" style="border-top:2px solid var(--rose)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--rose);text-transform:uppercase;letter-spacing:0.08em">Real-Time Audit</div>
+                <h2 style="font-family:var(--font-display);font-size:1.22rem;color:var(--text-bright)" id="diagHeading">PM Evening Diagnostics</h2>
+              </div>
+              <button type="button" class="copy-btn" id="copyRoutineBtn">Copy Plan</button>
+            </div>
+
+            <div class="diag-stack" id="diagOutput" aria-live="polite"></div>
+
+            <div style="margin-top:1.5rem;padding-top:1.15rem;border-top:1px solid var(--border)">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ms-blue);text-transform:uppercase;letter-spacing:0.08em">Recommended Layer Order</div>
+              <ol class="routine-steps" id="orderList"></ol>
+            </div>
+
+            <p style="font-size:0.74rem;color:var(--text-dim);margin-top:1.25rem;line-height:1.5">
+              Informational cosmetic formulation reference &mdash; patch test new actives individually and consult a dermatologist for persistent skin conditions.
+            </p>
+          </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem">
+          <a href="./projects.html" class="btn btn-ghost">&larr; Back to Code &amp; Builds</a>
+          <a href="./notes.html" class="btn btn-rose" style="margin-left:0.65rem">Read Cloud &amp; Architecture Notes &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="../js/active-checker.js"></script>
+</body>
+</html>

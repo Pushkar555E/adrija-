@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud &amp; Architecture Notes &mdash; Adrija Paul</title>
+  <meta name="description" content="Technical engineering notes by Adrija Paul covering Google Cloud API Gateway, Pub/Sub streaming BigQuery pipelines, Kubernetes delivery, and CSS design systems." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://adrija-paul.vercel.app/pages/notes.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adrija Paul" />
+  <meta property="og:url" content="https://adrija-paul.vercel.app/pages/notes.html" />
+  <meta property="og:title" content="Cloud &amp; Architecture Notes &mdash; Adrija Paul" />
+  <meta property="og:description" content="Structured technical study notes across GCP API Gateway, streaming data lakes, Kubernetes, and frontend systems." />
+  <meta property="og:image" content="https://adrija-paul.vercel.app/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adrija-paul.vercel.app/og-card.png" />
+  <script>try{var t=localStorage.getItem('adrija-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adrija Paul","item":"https://adrija-paul.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://adrija-paul.vercel.app/pages/projects.html"},{"@type":"ListItem","position":3,"name":"Cloud Notes","item":"https://adrija-paul.vercel.app/pages/notes.html"}]}</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <main class="page-wrap" id="main-content">
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-eyebrow" style="color:var(--ms-blue)">Engineering Log // Study Architecture Notes</div>
+        <h1 class="page-hero-title">Cloud &amp; Code <span class="serif-accent">Notes</span></h1>
+        <p class="page-hero-sub">Practical reference notes distilled from Google Cloud Platform labs, Kubernetes delivery workflows, and zero-dependency web engineering.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="filter-bar" role="group" aria-label="Filter notes by topic" style="margin-top:0">
+          <button type="button" class="filter-pill active" data-topic="all" aria-pressed="true">All Notes (3)</button>
+          <button type="button" class="filter-pill" data-topic="cloud" aria-pressed="false">Cloud &amp; Infra</button>
+          <button type="button" class="filter-pill" data-topic="data" aria-pressed="false">Data &amp; BigQuery</button>
+          <button type="button" class="filter-pill" data-topic="frontend" aria-pressed="false">Frontend UI</button>
+        </div>
+
+        <div class="notes-grid">
+          <div class="notes-list" id="notesList">
+            <button type="button" class="note-card active" data-note="gateway" data-topic="cloud">
+              <span class="note-card-meta">Cloud &amp; Security · GCP</span>
+              <span class="note-card-title">Securing Serverless APIs Behind API Gateway</span>
+              <span class="note-card-sub">OpenAPI 3.0 edge routing, API key scoping, and isolating private Cloud Functions from direct public calls.</span>
+            </button>
+
+            <button type="button" class="note-card" data-note="datalake" data-topic="data">
+              <span class="note-card-meta">Streaming Data · BigQuery</span>
+              <span class="note-card-title">Pub/Sub to Cloud Storage &amp; BigQuery Streaming Lakes</span>
+              <span class="note-card-sub">Decoupling real-time ingestion topics with Dataflow transforms before structured analytics querying.</span>
+            </button>
+
+            <button type="button" class="note-card" data-note="theming" data-topic="frontend">
+              <span class="note-card-meta">Frontend Systems · CSS</span>
+              <span class="note-card-title">Pre-Paint Dark/Light Theming &amp; Native Dialogs</span>
+              <span class="note-card-sub">Preventing light-mode flicker with synchronous dataset hydration and accessible native &lt;dialog&gt; modals.</span>
+            </button>
+          </div>
+
+          <article class="glass-card note-reader" id="noteReader" aria-live="polite"></article>
+        </div>
+
+        <div style="text-align:center;margin-top:2.75rem">
+          <a href="./active-checker.html" class="btn btn-rose">Launch Skincare Active Checker &rarr;</a>
+          <a href="./badges.html" class="btn btn-ghost" style="margin-left:0.65rem">Inspect Verified Badges</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="../js/notes.js"></script>
+</body>
+</html>
