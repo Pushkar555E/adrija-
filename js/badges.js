@@ -100,9 +100,17 @@ pills.forEach(pill => {
       p.classList.toggle('active', active);
       p.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    const before=new Map([...cards].map(card=>[card,card.getBoundingClientRect()]));
     cards.forEach(card => {
       const match = filter === 'all' || card.dataset.category === filter;
       card.hidden = !match;
+    });
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cards.forEach(card=>{
+      if(card.hidden) return;
+      const old=before.get(card), now=card.getBoundingClientRect();
+      const from=old.width?{transform:'translate('+(old.left-now.left)+'px,'+(old.top-now.top)+'px)'}:{opacity:0};
+      card.animate([from,{transform:'none',opacity:1}],{duration:350,easing:'ease-out'});
     });
   });
 });

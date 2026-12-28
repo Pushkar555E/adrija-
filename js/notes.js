@@ -128,13 +128,15 @@ topicPills.forEach(pill => {
     });
     let firstVisible = null;
     cards.forEach(c => {
-      const match = topic === 'all' || c.dataset.topic === topic;
+      const match = (topic === 'all' || c.dataset.topic === topic) && c.textContent.toLowerCase().includes(document.querySelector('.search-notes').value.trim().toLowerCase());
       c.hidden = !match;
       if (match && !firstVisible) firstVisible = c.dataset.note;
     });
     const activeCard = document.querySelector('.note-card.active:not([hidden])');
-    if (!activeCard && firstVisible) renderArticle(firstVisible);
+    if (!firstVisible) reader.textContent='No results. Try a different topic or phrase.'; if (firstVisible && (!activeCard || reader.children.length===0)) renderArticle(firstVisible);
   });
 });
 
 renderArticle('gateway');
+
+document.querySelector('.search-notes').oninput=()=>document.querySelector('.filter-pill.active').click();

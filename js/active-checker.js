@@ -178,7 +178,7 @@ document.getElementById('checkerClear')?.addEventListener('click', () => {
   render();
 });
 
-copyBtn?.addEventListener('click', () => {
+copyBtn?.addEventListener('click', async () => {
   const activeSet = state[state.slot];
   const sorted = ACTIVES.filter(x => activeSet.has(x.id)).sort((a, b) => a.step - b.step);
   const findings = evaluateRoutine().map(f => `[${f.type.toUpperCase()}] ${f.title}: ${f.text}`);
@@ -188,7 +188,7 @@ copyBtn?.addEventListener('click', () => {
     '',
     ...findings
   ].join('\n');
-  navigator.clipboard?.writeText(summary).catch(() => {});
+  try { await navigator.clipboard.writeText(summary); } catch { window.prompt('Copy your plan',summary); return; }
   copyBtn.textContent = 'Copied Plan';
   copyBtn.classList.add('copied');
   setTimeout(() => {

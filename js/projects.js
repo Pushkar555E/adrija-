@@ -1,5 +1,12 @@
 /* projects.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal, initSpecDialog, PROFILE_LINKS } from './shared.js';
+import {
+  injectNav,
+  injectFooter,
+  injectScrollProgress,
+  initReveal,
+  initSpecDialog,
+  PROFILE_LINKS,
+} from './shared.js';
 
 injectScrollProgress();
 injectNav('projects');
@@ -15,10 +22,10 @@ initSpecDialog({
     notes: [
       'Dual-theme Zinc Dark & Slate Light engine initialized pre-paint to prevent theme flash.',
       'Modular shared navigation, native <dialog> spec inspector, and domain-filtered GCP credentials.',
-      'Full WebSite, ProfilePage, and Person structured data paired with PNG/ICO favicons and OG sharing image.'
+      'Full WebSite, ProfilePage, and Person structured data paired with PNG/ICO favicons and OG sharing image.',
     ],
     href: PROFILE_LINKS.github,
-    cta: 'View GitHub Profile \u2197'
+    cta: 'View GitHub Profile \u2197',
   },
   skincare: {
     kicker: 'INTERACTIVE WEB APP · LIVE DEMO',
@@ -28,10 +35,10 @@ initSpecDialog({
     notes: [
       'Evaluates 12 dermatology-standard actives across separate AM and PM routine layers.',
       'Flags high-risk barrier conflicts (e.g., Retinol + AHA/BHA or Benzoyl Peroxide) and synergistic pairings.',
-      'Auto-sorts selected steps into proper application order with one-click clipboard export.'
+      'Auto-sorts selected steps into proper application order with one-click clipboard export.',
     ],
     href: './active-checker.html',
-    cta: 'Open Live App \u2192'
+    cta: 'Open Live App \u2192',
   },
   cloudnotes: {
     kicker: 'TECHNICAL WRITING & INFRA · LIVE',
@@ -41,9 +48,15 @@ initSpecDialog({
     notes: [
       'Concise engineering notes translated directly from GCP Silver League labs and site architecture.',
       'Filterable topic reader covering Cloud Infra, Data Pipelines, and Frontend Design Systems.',
-      'Includes production configuration snippets for OpenAPI gateways and streaming SQL queries.'
+      'Includes production configuration snippets for OpenAPI gateways and streaming SQL queries.',
     ],
     href: './notes.html',
-    cta: 'Read Cloud Notes \u2192'
-  }
+    cta: 'Read Cloud Notes \u2192',
+  },
 });
+function openStudy() {
+  const study = document.getElementById(location.hash.slice(1));
+  if (study?.matches('details.case')) study.open = true;
+}
+openStudy();
+window.addEventListener('hashchange', openStudy);
