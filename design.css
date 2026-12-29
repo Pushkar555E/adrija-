@@ -792,3 +792,8 @@ body .mast { border-radius: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .spin-toggle { display: none; } }
 @media (max-width: 850px) { body { background-repeat: no-repeat; } }
+
+[data-email] { display: inline-block; margin: 8px 0 14px; color: var(--g-blue); font-weight: 600; overflow-wrap: anywhere; }
+[data-email]:hover, #formSuccess a { text-decoration: underline; text-underline-offset: 3px; }
+#formSuccess a { display: inline-block; padding: 10px; }
+#formSuccess textarea { min-height: 8rem; }

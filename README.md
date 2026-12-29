@@ -30,4 +30,6 @@ npm run dev
 
 ## Contact delivery
 
-Set VITE_FORMSPREE_ID to the public identifier of a verified Formspree form in the build environment. Optionally set VITE_CONTACT_EMAIL to the public contact address. Rebuild after changing either variable. Never put secrets in VITE_ variables. Without a form ID, the page offers clipboard drafting and a LinkedIn link. Before publishing, check the generated résumé and replace it under public/ when needed.
+The default form opens a prefilled draft in the visitor’s email app. The visitor must send it there. The public recipient is set in index.html and pages/contact.html. VITE_CONTACT_EMAIL overrides the address when JavaScript is enabled.
+
+For direct delivery, set VITE_FORMSPREE_ID to a verified public form ID or https://formspree.io/f/ URL and rebuild. Never use private keys in VITE_ variables.

@@ -8,18 +8,12 @@ const $ = (id) => document.getElementById(id);
 const form = $('contactForm');
 const submit = $('contact-submit');
 const status = $('formSuccess');
-const formId = import.meta.env.VITE_FORMSPREE_ID;
-const email = import.meta.env.VITE_CONTACT_EMAIL;
+const formId = (import.meta.env.VITE_FORMSPREE_ID || '').trim().replace(/^https:\/\/formspree\.io\/f\//, '').replace(/\/$/, '');
+const recipient = document.querySelector('[data-email]').textContent.trim();
 $('networkLink').href = PROFILE_LINKS.linkedin;
-$('contactHint').textContent = formId
-  ? 'Send a note about your project or opportunity.'
-  : 'Copy your note, then paste it into a LinkedIn message.';
-if (formId) submit.textContent = 'Send message';
-if (email) {
-  const a = document.createElement('a');
-  a.href = 'mailto:' + email;
-  a.textContent = email;
-  $('contactHint').append(' ', a);
+if (formId) {
+  $('contactHint').textContent = 'Send a note about your project or opportunity.';
+  submit.textContent = 'Send message';
 }
 function report(message) {
   status.textContent = message;
@@ -57,22 +51,42 @@ form.onsubmit = async (e) => {
       if (!response.ok) throw Error();
       report('Thank you. Your message was accepted.');
     } else {
-      await navigator.clipboard.writeText(draft);
-      report('Copied. Open LinkedIn and paste your note to send it.');
+      const title = encodeURIComponent(subject || 'Portfolio inquiry');
+      const body = encodeURIComponent(draft);
+      report('Send the draft in your email app. If it did not open, copy the draft below.');
+      showDraft(draft);
+      const compose = document.createElement('a');
+      compose.href = 'mailto:' + recipient + '?subject=' + title + '&body=' + body;
+      compose.textContent = 'Reopen draft';
+      status.append(compose);
+      compose.click();
     }
   } catch {
-    report(
-      formId
-        ? 'Could not confirm delivery. Your draft is below for LinkedIn.'
-        : 'Clipboard unavailable. Select and copy your note below.',
-    );
-    const copy = document.createElement('textarea');
-    copy.readOnly = true;
-    copy.setAttribute('aria-label', 'Your draft');
-    copy.value = draft;
-    status.append(copy);
-    copy.select();
+    report('Could not confirm delivery. Copy your draft below and email it directly.');
+    showDraft(draft, true);
   } finally {
     submit.disabled = false;
   }
 };
+
+function showDraft(draft, select = false) {
+  const copy = document.createElement('textarea');
+  copy.readOnly = true;
+  copy.setAttribute('aria-label', 'Your draft');
+  copy.value = draft;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn-ghost';
+  button.textContent = 'Copy draft';
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      button.textContent = 'Copied';
+    } catch {
+      copy.select();
+      button.textContent = 'Select and copy manually';
+    }
+  };
+  status.append(copy, button);
+  if (select) copy.select();
+}

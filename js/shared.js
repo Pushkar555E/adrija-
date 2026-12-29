@@ -25,6 +25,11 @@ const link = ([key, label], active) =>
 const resume =
   '<a class="resume" href="/Adrija-Paul.pdf" download>Résumé <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>';
 export function injectNav(active) {
+  const email = import.meta.env.VITE_CONTACT_EMAIL?.trim();
+  if (email) document.querySelectorAll('[data-email]').forEach(link => {
+    link.href = 'mailto:' + email;
+    link.textContent = email;
+  });
   const header = document.createElement('header');
   header.className = 'mast';
   header.innerHTML = `<a class="jump" href="#main-content">Skip to content</a>
