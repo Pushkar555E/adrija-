@@ -277,14 +277,49 @@
                     required
                   ></textarea>
                 </div>
+                <div id="formSuccess" class="form-success" role="status"></div>
                 <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
                   Send message
                 </button>
                 <a id="networkLink" class="btn btn-ghost btn-full" target="_blank" rel="noopener"
                   >Open LinkedIn ↗</a
                 >
-                <div id="formSuccess" class="form-success" role="status"></div>
               </form>
+              <template id="sentArtwork">
+                <svg viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="silk" x2="0" y2="1">
+                      <stop stop-color="#ffbfe5"/><stop offset=".58" stop-color="#a08aff"/><stop offset="1" stop-color="#5834cd"/>
+                    </linearGradient>
+                    <ellipse id="petal" cx="100" cy="26" rx="12" ry="20" fill="url(#silk)" stroke="#ffffff80"/>
+                    <path id="glint" d="M0-9Q1 0 8 0Q0 1 0 9Q-1 0-8 0Q0-1 0-9" />
+                  </defs>
+                  <circle class="ripple" cx="100" cy="50" r="42" fill="none" stroke="currentColor"/>
+                  <g class="bloom" opacity=".86">
+                    <use href="#petal" transform="rotate(0 100 50)"/>
+                    <use href="#petal" transform="rotate(36 100 50)"/>
+                    <use href="#petal" transform="rotate(72 100 50)"/>
+                    <use href="#petal" transform="rotate(108 100 50)"/>
+                    <use href="#petal" transform="rotate(144 100 50)"/>
+                    <use href="#petal" transform="rotate(180 100 50)"/>
+                    <use href="#petal" transform="rotate(216 100 50)"/>
+                    <use href="#petal" transform="rotate(252 100 50)"/>
+                    <use href="#petal" transform="rotate(288 100 50)"/>
+                    <use href="#petal" transform="rotate(324 100 50)"/>
+                  </g>
+                  <g class="heart">
+                    <circle cx="100" cy="50" r="23" fill="#5738c8" stroke="#e4dfff" stroke-width="2"/>
+                  </g>
+                  <g class="stars" fill="currentColor">
+                    <use href="#glint" x="41" y="34"/><use href="#glint" x="161" y="61"/>
+                    <circle cx="49" cy="70" r="3" fill="#e68acc"/><circle cx="151" cy="22" r="3" fill="#9972fc"/>
+                  </g>
+                  <path class="sent-tick" pathLength="1" d="M89 50l8 8 15-17" fill="none" stroke="white"
+                    stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <strong>Message sent</strong>
+                <span>Thanks for reaching out to me!</span>
+              </template>
             </div>
           </div>
         </div>

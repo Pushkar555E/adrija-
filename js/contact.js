@@ -1,3 +1,4 @@
+import '../contact-success.css';
 import { injectNav, injectFooter, injectScrollProgress, initReveal, PROFILE_LINKS } from './shared.js';
 injectNav('contact');
 injectFooter();
@@ -10,8 +11,22 @@ const submit = $('contact-submit');
 const status = $('formSuccess');
 $('networkLink').href = PROFILE_LINKS.linkedin;
 function report(message) {
+  status.classList.remove('sent');
   status.textContent = message;
   status.style.display = 'block';
+}
+
+form.addEventListener('input', () => {
+  if (!status.classList.contains('sent')) return;
+  status.classList.remove('sent');
+  status.replaceChildren();
+});
+
+function showSuccess() {
+  status.style.removeProperty('display');
+  status.classList.add('sent');
+  status.replaceChildren($('sentArtwork').content.cloneNode(true));
+  status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.onclick = async () => {
@@ -50,12 +65,12 @@ form.onsubmit = async (event) => {
       signal: controller.signal,
     });
     if (!response.ok || !(await response.json()).ok) throw new Error('Submission unconfirmed');
-    form.reset();
-    report('Thank you! Your message was sent.');
   } catch {
-    report('We couldn’t confirm delivery. Your message is still here. Please try again or use the email address above.');
+    return report('We couldn’t confirm delivery. Your message is still here. Please try again or use the email address above.');
   } finally {
     clearTimeout(timer);
     submit.disabled = false;
   }
+  form.reset();
+  showSuccess();
 };

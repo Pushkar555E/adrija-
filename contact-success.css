@@ -1,0 +1,55 @@
+#formSuccess {
+  scroll-margin-block: 1rem;
+}
+#formSuccess.sent {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  padding: .8rem .5rem 1.15rem;
+  border-radius: var(--radius);
+  color: var(--text-bright);
+  border-color: var(--border-h);
+  background: radial-gradient(ellipse at 50% 28%, #ad77fc30, transparent 72%), var(--tint);
+}
+.sent strong {
+  font: 700 clamp(1.15rem, 4vw, 1.4rem)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+.sent svg {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  color: var(--g-blue);
+}
+.sent svg > * { transform-origin: 100px 50px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sent-tick {
+    stroke-dasharray: 1;
+    animation: draw-tick .4s .55s ease-out both;
+  }
+}
+@keyframes draw-tick {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.ripple { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bloom { animation: unfurl 1.25s cubic-bezier(.2,.85,.18,1) both; }
+  .heart { animation: unfurl .68s .18s both; }
+  .ripple { animation: ripple 1.15s .28s both; }
+  .stars { animation: twinkle .95s .42s both; }
+}
+@keyframes unfurl {
+  from { transform: scale(.1) rotate(-90deg); opacity: 0; }
+  70% { transform: scale(1.045) rotate(4deg); }
+  to { transform: scale(1) rotate(0); }
+}
+@keyframes ripple {
+  from { transform: scale(.48); opacity: .9; }
+  to { transform: scale(1.18); opacity: 0; }
+}
+@keyframes twinkle {
+  0% { transform: scale(.55); opacity: 0; }
+  55% { transform: scale(1.15); opacity: 1; }
+  to { transform: scale(1); }
+}
