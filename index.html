@@ -383,6 +383,23 @@
           </div>
         </div>
       </section>
+      <section class="route shell" aria-labelledby="route-title">
+        <h2 id="route-title">A day in the life of a data point</h2>
+        <div class="rail">
+          <svg viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="track" d="M0 50Q150 -40 300 50T600 50T900 50"/>
+            <use href="#track"/>
+          </svg>
+          <span class="courier" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path fill="currentColor" d="M2 3 31 16 2 29 7 16Z"/><path fill="#fff" d="m7 14 17 2-17 2Z"/></svg>
+          </span>
+          <button data-caption="An app records an event, such as someone opening a project page."><i>✦</i>Capture</button>
+          <button data-caption="Pub/Sub carries the event to subscribers without making the app wait for each one."><i>✦</i>Stream</button>
+          <button data-caption="A BigQuery subscription writes the event into a table alongside earlier events."><i>✦</i>Store</button>
+          <button data-caption="A SQL query counts views by project to show which pages people explore most."><i>✦</i>Query</button>
+        </div>
+        <p class="caption">Choose a stop to explore a sample cloud pipeline.</p>
+      </section>
       <section class="shell showcase" id="work">
         <div class="shelf">
           <div>

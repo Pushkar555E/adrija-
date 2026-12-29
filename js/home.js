@@ -110,3 +110,83 @@ dream.onclick = () => setDream(dream.getAttribute('aria-pressed') !== 'true');
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !dialog.open && dream.getAttribute('aria-pressed') === 'true') setDream(false);
 });
+
+// The path uses three equal-length segments. Sample once, then move only
+// the marker and the progress stroke while the strip is on screen.
+function initRoute() {
+  const route = document.querySelector('.route');
+  const path = route.querySelector('#track');
+  const marker = route.querySelector('.courier');
+  const stops = [...route.querySelectorAll('button')];
+  const caption = route.querySelector('.caption');
+  const hint = caption.textContent;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const length = path.getTotalLength();
+  const samples = Array.from({ length: 301 }, (_, n) => path.getPointAtLength(length * n / 300));
+  const stroke = route.querySelector('use');
+  stroke.style.strokeDasharray = String(length);
+  let selected = -1;
+  let frame = 0;
+
+  let last = -1;
+  let previousStop = -1;
+  let railWidth = 0;
+  function draw(index) {
+    if (last === index) return;
+    last = index;
+    const point = samples[index];
+    const a = samples[Math.max(index - 1, 0)];
+    const b = samples[Math.min(index + 1, 300)];
+    const angle = Math.atan2((b.y - a.y) * 0.58, (b.x - a.x) * railWidth / 900);
+    const x = point.x * railWidth / 900;
+    const y = point.y * 0.58;
+    marker.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'rad)';
+    stroke.style.strokeDashoffset = String(length * (1 - index / 300));
+    const reached = Math.floor((index + 1) / 100);
+    if (reached !== previousStop) {
+      stops.forEach((button, n) => button.classList.toggle('reached', n <= reached));
+      previousStop = reached;
+    }
+  }
+  function update() {
+    frame = 0;
+    if (selected >= 0) return draw(selected * 100);
+    if (still.matches) return draw(300);
+    const top = route.getBoundingClientRect().top;
+    const fraction = (innerHeight * 0.83 - top) / (innerHeight * 0.68);
+    draw(Math.round(Math.min(1, Math.max(0, fraction)) * 300));
+  }
+  function queue() {
+    if (!frame && selected < 0 && !still.matches) frame = requestAnimationFrame(update);
+  }
+  function select(n) {
+    selected = n;
+    stops.forEach((button, i) => button.setAttribute('aria-pressed', String(i === n)));
+    caption.textContent = n < 0 ? hint : stops[n].dataset.caption;
+    update();
+  }
+  caption.setAttribute('role', 'status');
+  stops.forEach((button, n) => {
+    button.setAttribute('aria-pressed', 'false');
+    button.onclick = () => select(selected === n ? -1 : n);
+  });
+  route.onkeydown = e => { if (e.key === 'Escape') select(-1); };
+  new ResizeObserver(([entry]) => {
+    railWidth = entry.contentRect.width * .75;
+    last = -1;
+    update();
+  }).observe(route.querySelector('.rail'));
+  new IntersectionObserver(([entry]) => {
+
+    if (entry.isIntersecting) {
+      update();
+      window.addEventListener('scroll', queue, { passive: true });
+    } else {
+      window.removeEventListener('scroll', queue);
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }).observe(route);
+  still.addEventListener('change', update);
+}
+initRoute();

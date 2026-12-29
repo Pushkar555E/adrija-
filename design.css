@@ -515,3 +515,147 @@ body .mast { border-radius: 80px; }
 @keyframes surfaceUp { from { opacity: .05; translate: 0 18px; } }
 @keyframes swell { from { opacity: 0; scale: .91; } }
 @keyframes breatheGlass { to { border-radius: 47% 53% 54% 46%; transform: rotate(-7deg); } }
+
+/* Scroll path and touch targets */
+.route.shell {
+  padding: 42px 0 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.route.shell h2 { margin: 0; font-size: clamp(21px, 2vw, 29px); letter-spacing: -.04em; }
+.rail {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px auto 0;
+  max-width: 900px;
+  isolation: isolate;
+}
+.rail > svg {
+  position: absolute;
+  width: 75%;
+  left: 12.5%;
+  height: 58px;
+  fill: none;
+  stroke: var(--border-h);
+  stroke-width: 2;
+  pointer-events: none;
+  overflow: visible;
+  z-index: -1;
+}
+.rail path, .rail use { vector-effect: non-scaling-stroke; }
+.rail use { stroke: var(--g-blue); }
+.courier {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--g-blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-link:active, .project-links a:active, .rail button:active { scale: .97; }
+  .row-link, .rail button, .project-links a { transition: scale .2s, color .2s; }
+  .row-link svg { transition: transform .32s var(--ease-out); }
+  .row-link:is(:hover,:focus-visible,:active) svg { transform: translateX(5px); }
+}
+.rail button {
+  padding: 7px 0;
+  min-height: 84px;
+  color: var(--text-muted);
+  font: 650 14px var(--font-display);
+  touch-action: manipulation;
+}
+.rail button i {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 9px;
+  width: 44px;
+  height: 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-h);
+  transition: background .24s, box-shadow .24s, transform .24s;
+}
+.rail button.reached i { color: white; background: var(--solid); }
+.rail button:is(:focus-visible,[aria-pressed=true]) { color: var(--g-blue); }
+.rail button:active i { transform: scale(.92); }
+.route .caption {
+  color: var(--text-muted);
+  font: 400 15px/1.55 var(--font-body);
+  margin: 10px auto 0;
+  min-height: 3.1em;
+  max-width: 54ch;
+  text-wrap: balance;
+}
+@media (max-width: 560px) {
+  .route.shell { padding: 32px 0 14px; }
+  .route .caption { font-size: 14px; min-height: 4.65em; }
+  .rail button { font-size: 13px; }
+}
+@media (max-width: 360px) { .route .caption { min-height: 6.2em; } }
+@media (prefers-reduced-motion: reduce) { .courier { display: none; } }
+
+/* Flight path */
+.rail button i {
+  font: normal 23px var(--font-display);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px var(--lip), 0 5px 15px var(--aura);
+}
+.rail .courier { filter: drop-shadow(0 3px 4px #5647c35c); }
+.rail button.reached:nth-of-type(even) i { background: #097c93; }
+.rail button:is(:focus-visible,[aria-pressed=true]) i {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--g-blue), 0 6px 23px var(--aura);
+}
+@media (hover:hover) {
+  .rail button:hover i { transform: rotate(25deg) scale(1.08); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rail button[aria-pressed=true] i { animation: starSpin .55s var(--ease-out); }
+  .row-link:is(:hover,:focus-visible,:active) span { transform: rotate(-7deg) scale(1.14); }
+  .row-link span { transition: transform .3s var(--ease-out); }
+  .preview,.project-visual { position: relative; }
+  .preview::before,.project-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(110deg,transparent 30%, #fff6 48%, transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .visible :is(.preview,.project-visual)::before { animation: glint 1.15s .12s both; }
+  @supports (animation-timeline:view()) {
+    .intro { view-timeline: --sky block; }
+    .intro .floating {
+      animation: drift 5s ease-in-out infinite, cloudLift linear both;
+      animation-timeline:auto, --sky;
+      animation-range: normal, exit 0% exit 90%;
+    }
+    .study .preview img,.project-card .project-visual img {
+      animation: floatPhoto linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 65%;
+    }
+    .bio .row-link,.page-wrap .tl-card,.invitation h2 {
+      animation: driftIn linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 95%;
+    }
+  }
+}
+@keyframes starSpin { from { transform: rotate(-130deg) scale(.72); } to { transform: rotate(0) scale(1); } }
+@keyframes glint {
+  from { opacity: 0; transform: translateX(-90%); }
+  40% { opacity: 1; }
+  to { opacity: 0; transform: translateX(90%); }
+}
+@keyframes cloudLift { to { translate: 0 -48px; } }
+@keyframes floatPhoto { from { translate: 0 9%; scale: 1.055; } to { translate: 0 -3%; scale: 1; } }
+@keyframes driftIn { from { translate: 0 18px; opacity: .5; } to { translate: 0 0; opacity: 1; } }
+@media (max-width:850px),(pointer:coarse) {
+  @keyframes cloudLift { to { translate: 0 -16px; } }
+  @keyframes floatPhoto { from { translate: 0 12px; } to { translate: 0 0; } }
+  @keyframes driftIn { from { translate: 0 9px; opacity: .7; } to { translate: 0 0; opacity: 1; } }
+}
+.rail .courier { top: 0; left: 12.5%; }
