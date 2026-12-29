@@ -7,7 +7,7 @@ const server = await preview({
   preview: { host: '127.0.0.1', port: 4187, open: false, strictPort: true },
 });
 const chrome = await launch({
-  chromePath: process.env.USE_CHROME ? undefined : chromium.executablePath(),
+  chromePath: process.env.CHROME_PATH || (process.env.USE_CHROME ? undefined : chromium.executablePath()),
   chromeFlags: ['--headless', '--no-first-run'],
 });
 try {
@@ -28,7 +28,11 @@ try {
       ),
     ),
   );
-  for (const [name, category] of Object.entries(lhr.categories)) console.log(name, category.score);
+  for (const [name, category] of Object.entries(lhr.categories)) {
+    console.log(name, category.score);
+    if (process.env.GITHUB_STEP_SUMMARY)
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '- '+name+' '+Math.round(category.score*100)+'/100\n');
+  }
   if (lhr.categories.performance.score < 0.8 || lhr.categories.accessibility.score < 0.9)
     process.exitCode = 1;
 } finally {
