@@ -125,6 +125,49 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   </head>
   <body>
+    <div class="boot" aria-hidden="true" hidden>
+      <div class="boot-cloud">
+        <svg viewBox="0 0 160 120" fill="none">
+          <defs>
+            <linearGradient id="rain" x2=".25" y2="1">
+              <stop stop-color="white"/><stop offset=".58" stop-color="#dfdeff"/><stop offset="1" stop-color="#aca2ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M44 97a26 26 0 0 1-4-52 37 37 0 0 1 71-8 30 30 0 0 1 5 60Z" fill="url(#rain)" stroke="white" stroke-width="2"/>
+          <path d="M80 39Q80 64 105 64Q80 64 80 89Q80 64 55 64Q80 64 80 39" fill="#6651db"/>
+        </svg>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <strong>Adrija Paul</strong>
+    </div>
+    <script>
+      (() => {
+        const boot = document.currentScript.previousElementSibling;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (motion.matches || location.hash || document.hidden) return;
+        try {
+          const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+          if (!reload && sessionStorage.getItem('portfolio-intro')) return;
+          sessionStorage.setItem('portfolio-intro', '1');
+        } catch {}
+        boot.hidden = false;
+        document.body.classList.add('introducing');
+        const controller = new AbortController();
+        const dismiss = (event) => {
+          if (event?.type !== 'animationend') document.body.classList.remove('introducing');
+          controller.abort();
+          boot.remove();
+        };
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'pagehide']) {
+          window.addEventListener(event, dismiss, { passive: true, signal: controller.signal });
+        }
+        motion.addEventListener('change', dismiss, { signal: controller.signal });
+        boot.addEventListener('animationend', e => {
+          if (e.target === boot) dismiss(e);
+        });
+        setTimeout(() => { if (boot.isConnected) dismiss(); }, 1600);
+      })();
+    </script>
     <main id="main-content">
       <section class="intro">
         <div class="shell intro-grid">

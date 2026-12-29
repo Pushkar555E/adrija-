@@ -161,3 +161,20 @@ export function initSpecDialog(specsMap) {
     });
   });
 }
+
+// Track the reflection locally so moving across a card never shifts its contents.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let frame;
+  const surfaces = '.mast, .editor, .study, .glass-card, .invitation, .lab, .main-action';
+  document.addEventListener('pointermove', (event) => {
+    if (reduce.matches) return;
+    const surface = event.target.closest(surfaces);
+    if (!surface) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = surface.getBoundingClientRect();
+      surface.style.setProperty('--gleam-x', Math.round(event.clientX - bounds.left) + 'px');
+      surface.style.setProperty('--gleam-y', Math.round(event.clientY - bounds.top) + 'px');
+    });
+  }, { passive: true });
+}

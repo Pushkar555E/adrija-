@@ -357,3 +357,161 @@ body .slot-tab.active {
   to { transform: scaleY(.395) rotate(var(--phase)) translateX(162px) rotate(calc(-1 * var(--phase))) scaleY(2.53); }
 }
 @media(max-width:850px) { .intent { justify-content: center; } }
+
+/* Highlights and edge lighting, with opaque fallbacks for older browsers. */
+:root {
+  --frost: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  --lip: #ffffffb5;
+  --rim: #ffffffd9;
+  --shine: #ffffff73;
+  --shadow-glass: 0 15px 42px #37376112;
+}
+:root[data-theme='dark'] {
+  --lip: #ffffff24;
+  --rim: #c7dcff38;
+  --shine: #afccff13;
+  --shadow-glass: 0 16px 44px #02051833;
+}
+body {
+  background-image:
+    radial-gradient(ellipse 46% 52% at 94% 23%, var(--aura), transparent),
+    radial-gradient(ellipse 38% 48% at 3% 84%, var(--aura-alt), transparent);
+  background-attachment: fixed;
+}
+body :is(.mast, .study, .glass-card, .invitation, .outline, .node svg, .explain button, .editor, .lab, .main-action) {
+  --reflection: radial-gradient(245px circle at var(--gleam-x, 8%) var(--gleam-y, 0%), var(--shine), transparent);
+}
+body :is(.mast, .study, .glass-card, .invitation, .outline, .explain button) {
+  background: var(--reflection), linear-gradient(125deg, var(--tint), transparent 40%, var(--tint)), var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--rim) 65%, var(--border));
+  box-shadow: inset 0 1px 0 var(--lip), inset 0 -2px 4px #829ef016, var(--shadow-glass);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body :is(.mast, .study, .glass-card, .invitation, .outline, .explain button) {
+    background-color: var(--frost);
+    -webkit-backdrop-filter: saturate(155%) blur(18px);
+    backdrop-filter: saturate(155%) blur(18px);
+  }
+  body .mast {
+    background-color: color-mix(in srgb, var(--bg) 79%, transparent);
+    -webkit-backdrop-filter: saturate(175%) blur(24px);
+    backdrop-filter: saturate(175%) blur(24px);
+  }
+}
+body .mast { top: 12px; margin-inline: auto; width: min(95%, 1250px); }
+.mast .mast-row { width: calc(100% - 48px); height: 66px; }
+body .main-action {
+  --shine: #ffffff24;
+  background: var(--reflection), linear-gradient(160deg, #ffffff12, transparent 46%, #08063c25), var(--solid);
+  box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -2px 5px #15258255, 0 7px 17px var(--aura);
+}
+body .main-action:hover { background-color: var(--hover); }
+.boot { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .boot:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    z-index: 2000;
+    pointer-events: none;
+    font: 700 25px var(--font-display);
+    letter-spacing: -.05em;
+    background: radial-gradient(ellipse at center, var(--aura), transparent 59%), var(--bg);
+  }
+  .boot strong { animation: rise .45s .15s backwards; }
+}
+@media (max-width: 850px) {
+  body { background-attachment: scroll; background-size: 100% 100vh; }
+  body .mast { top: 8px; width: 96%; }
+  .mast .mast-row { height: 58px; width: calc(100% - 24px); }
+  .mast.expanded nav {
+    top: calc(100% + 7px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-height: calc(100dvh - 90px);
+  }
+}
+@media (forced-colors: active) {
+  body .boot { display: none !important; }
+}
+
+/* Pearl glass, floating lenses and a cloud rising through ripples. */
+:root { --aura: #987cff2e; --aura-alt: #35ceda1f; }
+body .mast { border-radius: 80px; }
+.mast .resume { box-shadow: inset 0 2px 2px #fff4, 0 5px 12px var(--aura); }
+.network::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 2% 13%;
+  border-radius: 50%;
+  z-index: -1;
+  background: var(--reflection), radial-gradient(ellipse at 72% 77%, #56e0ff33, transparent 47%),
+    linear-gradient(145deg, #ffffff26 26%, #b6acff22 46%, transparent 68%);
+  border: 1px solid var(--rim);
+  box-shadow: inset 3px 6px 8px var(--lip), inset -6px -9px 18px #9f82ff26,
+    0 14px 40px #4f55b416, 0 0 0 8px #ffffff0a;
+}
+.network .node svg {
+  border: 1px solid #ffffffae;
+  background: linear-gradient(145deg, #fff, #f0eeffb8);
+  box-shadow: inset 2px 2px 4px white, inset -3px -4px 5px #9584ff27,
+    0 4px 0 #baaffc99, 0 10px 25px #4735bb22;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.network .node:nth-child(odd) svg { background: linear-gradient(145deg, #fff, #dcf9fff0); }
+.network .node:hover svg { box-shadow: inset 2px 2px 4px white, 0 8px 28px #836dff54; }
+@media (prefers-reduced-motion: no-preference) {
+  .boot:not([hidden]) { animation: evaporate .46s .78s ease-in forwards; }
+  .boot-cloud { position: relative; width: 150px; }
+  .boot-cloud svg {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 12px 18px #6056d047);
+    animation: liftCloud .9s cubic-bezier(.22,1,.35,1) both;
+  }
+  .boot-cloud::before, .boot-cloud::after {
+    position: absolute;
+    content: '';
+    inset: 5% -14%;
+    border: 2px solid #967aff77;
+    border-radius: 50%;
+    box-shadow: inset 0 0 12px #fff6;
+    animation: waterRing 1s ease-out both;
+  }
+  .boot-cloud::after { animation-delay: .22s; border-color: #29becd88; }
+  .boot-cloud i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #4285f4;
+    animation: droplets .82s var(--ease-out) both;
+    --end: -40deg;
+  }
+  .boot-cloud i:nth-of-type(2) { --end: 18deg; background: #ea4335; }
+  .boot-cloud i:nth-of-type(3) { --end: 158deg; background: #fbbc05; }
+  .boot-cloud i:nth-of-type(4) { --end: 211deg; background: #34a853; }
+  body main.page-wrap, body .pitch, body .arch-dialog[open] { animation: surfaceUp .52s var(--ease-out) backwards; }
+  body .network { animation: swell .74s var(--ease-out) backwards; }
+  body.introducing main :is(.pitch, .network) { animation-delay: .74s; }
+  .network::before { animation: breatheGlass 4s ease-in-out alternate 2; }
+  html[style*='--origin']::view-transition-new(root) { animation: spread .64s cubic-bezier(.22,.72,.24,1); }
+}
+@keyframes droplets {
+  from { transform: rotate(calc(var(--end) - 140deg)) translateX(18px); opacity: 0; }
+  to { transform: rotate(var(--end)) translateX(92px); }
+}
+@keyframes waterRing { from { opacity: 0; scale: .24; } 34% { opacity: .9; } to { opacity: 0; scale: 1.95; } }
+@keyframes liftCloud { from { opacity: 0; translate: 0 34px; scale: .62; } 70% { translate: 0 -6px; } }
+@keyframes evaporate { to { opacity: 0; scale: 1.13; } }
+@keyframes surfaceUp { from { opacity: .05; translate: 0 18px; } }
+@keyframes swell { from { opacity: 0; scale: .91; } }
+@keyframes breatheGlass { to { border-radius: 47% 53% 54% 46%; transform: rotate(-7deg); } }
