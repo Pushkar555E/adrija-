@@ -129,10 +129,16 @@
       <section class="intro">
         <div class="shell intro-grid">
           <div class="pitch">
-            <a class="availability" href="/pages/contact.html"><i></i>Open to internships</a>
+            <div class="intent">
+              <a class="availability" href="/pages/contact.html"><i></i>Open to internships</a>
+              <button id="dream" aria-pressed="false" aria-controls="intro-copy">
+                <span aria-hidden="true" class="dream-dots"><i></i><i></i><i></i><i></i></span>
+                Dream role
+              </button>
+            </div>
             <h1>Adrija <span>Paul.</span></h1>
             <p class="role">Cloud &amp; applied AI developer</p>
-            <p class="summary">
+            <p class="summary" id="intro-copy" aria-live="polite">
               I turn cloud architecture and data pipelines into interactive web tools and practical study
               guides.
             </p>

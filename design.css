@@ -304,3 +304,56 @@ body .slot-tab.active {
   background: var(--solid);
   color: #fff;
 }
+
+.intent, #dream, .dream-dots {
+  display: flex;
+  align-items: center;
+}
+.intent { gap: clamp(8px, 2vw, 22px); flex-wrap: wrap; }
+#dream {
+  min-height: 42px;
+  padding: 4px;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+#dream:hover, #dream[aria-pressed=true] { color: var(--g-blue); }
+.dream-dots { gap: 4px; height: 22px; }
+.dream-dots i { width: 7px; height: 7px; background: #4285f4; border-radius: 50%; }
+.dream-dots i:nth-child(2) { background: #ea4335; --lag: 90ms; }
+.dream-dots i:nth-child(3) { background: #fbbc05; --lag: 180ms; }
+.dream-dots i:nth-child(4) { background: #34a853; --lag: 270ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .dream-dots i { animation: hint .78s calc(.55s + var(--lag, 0ms)) 2; }
+  #dream:is(:hover,:focus-visible) i { animation: hintHover .7s var(--lag,0ms) 2; }
+  .dreaming .summary { animation: rise .4s var(--ease-out); }
+}
+@keyframes hint { 40% { transform: translateY(-6px); } }
+@keyframes hintHover { 45% { transform: scale(1.3) translateY(-4px); } }
+@media (max-width: 400px) {
+  #dream { gap: 6px; font-size: 12px; }
+  .dream-dots { gap: 3px; }
+  .intent .availability { font-size: 11px; padding-inline: 7px; }
+}
+
+.constellation { display: none; pointer-events: none; }
+.starlit .constellation { display: block; }
+.starlit .packets { visibility: hidden; }
+.starlit .constellation circle {
+  transform: scaleY(.395) rotate(var(--phase)) translateX(162px) rotate(calc(-1 * var(--phase))) scaleY(2.53);
+}
+.starlit .node:nth-of-type(1) svg { stroke: #3372dc; }
+.starlit .node:nth-of-type(2) svg { stroke: #cf3729; }
+.starlit .node:nth-of-type(3) svg { stroke: #aa7200; }
+.starlit .node:nth-of-type(4) svg { stroke: #208449; }
+@media (prefers-reduced-motion: no-preference) {
+  .starlit .constellation circle { animation: orbitCloud 4s cubic-bezier(.42,0,.25,1) 1; }
+  .starlit .constellation ellipse { animation: arrive .7s var(--ease-out); }
+}
+@keyframes orbitCloud {
+  from { transform: scaleY(.395) rotate(calc(var(--phase) - 360deg)) translateX(162px) rotate(calc(360deg - var(--phase))) scaleY(2.53); }
+  to { transform: scaleY(.395) rotate(var(--phase)) translateX(162px) rotate(calc(-1 * var(--phase))) scaleY(2.53); }
+}
+@media(max-width:850px) { .intent { justify-content: center; } }
