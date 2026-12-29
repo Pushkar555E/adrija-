@@ -1,13 +1,30 @@
 import '../studio.css';
 import profile from './profile.js';
 
+const savedMode = document.documentElement.dataset.motion;
 const economy =
-  navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
+  savedMode === 'minimal' ||
+  (savedMode !== 'cinematic' &&
+    (navigator.connection?.saveData ||
+      navigator.deviceMemory <= 2 ||
+      navigator.hardwareConcurrency <= 2));
 document.documentElement.classList.toggle('economy', Boolean(economy));
 
 export function mountTools(header) {
-  if (document.referrer.startsWith(location.origin + '/') &&
-      performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    const register = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if (document.querySelector('.intro')) {
+      const schedule = () => setTimeout(register, 2000);
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    } else register();
+  }
+  if (import.meta.env.PROD && location.hostname === profile.host + '.vercel.app')
+    import('./metrics.js').then((m) => m.observe()).catch(() => {});
+  if (
+    document.referrer.startsWith(location.origin + '/') &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate'
+  ) {
     document.documentElement.classList.add('arriving');
   }
   const available = document.querySelector('.availability, .available');
@@ -28,9 +45,15 @@ export function mountTools(header) {
   const input = palette.querySelector('input');
   const items = palette.querySelector('nav');
   const actions = [
+    ['Cloud Universe', '/pages/workspace.html'],
+    ['Job matcher and tailored résumé', '/pages/workspace.html#match'],
+    ['Career journal', '/pages/workspace.html#journal'],
+    ['Motion settings', '/pages/workspace.html#motion'],
+    ['Voice and language', '/pages/workspace.html#guide'],
     ['Recruiter overview', '/pages/recruiter.html'],
     [profile.lab, '/pages/lab.html'],
-    ['Ask the portfolio guide', '/pages/lab.html#assistant'],
+    ['Ask the portfolio guide', '/pages/workspace.html#guide'],
+    ['Explore the text classifier', '/pages/lab.html#assistant'],
     ['Preview résumé', profile.resume],
     ['Download résumé', profile.pdf],
     ['Contact', '/pages/contact.html'],

@@ -1,3 +1,4 @@
+import { motion } from './motion.js';
 import { mountTools } from './tools.js';
 export const PROFILE_LINKS = {
   github: 'https://github.com/Adrija05D',
@@ -5,7 +6,7 @@ export const PROFILE_LINKS = {
   googleSkills: 'https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032',
 };
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const reduce = motion;
 
 const sections = [
   ['home', 'Home'],
@@ -16,6 +17,7 @@ const sections = [
   ['contact', 'Contact'],
 ];
 const extra = [
+  ['workspace', 'Cloud Universe'], ['recruiter','Recruiter'],
   ['skills', 'Skills'],
   ['notes', 'Notes'],
   ['badges', 'Cloud'],

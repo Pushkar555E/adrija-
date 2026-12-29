@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Universe | Adrija Paul</title>
+    <meta
+      name="description"
+      content="I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems."
+    />
+    <link rel="canonical" href="https://adrija-paul.vercel.app/pages/workspace.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Cloud Universe · Adrija Paul" />
+    <meta
+      property="og:description"
+      content="I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems."
+    />
+    <meta property="og:url" content="https://adrija-paul.vercel.app/pages/workspace.html" />
+    <meta property="og:image" content="https://adrija-paul.vercel.app/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Cloud Universe",
+        "description": "I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems.",
+        "url": "https://adrija-paul.vercel.app/pages/workspace.html",
+        "author": { "@type": "Person", "name": "Adrija Paul", "url": "https://adrija-paul.vercel.app" }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('adrija-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio workspace" id="main-content">
+      <div class="worktop">
+        <span class="overline">Adrija Paul / Interactive atlas</span
+        ><a href="#motion" class="chip-link">Motion settings</a>
+      </div>
+      <h1>Cloud Universe</h1>
+      <section id="scene" aria-label="Choose a planet"></section>
+      <div id="windows"></div>
+      <div id="panels"></div>
+    </main>
+    <script type="module" src="/js/workspace.js"></script>
+  </body>
+</html>

@@ -33,6 +33,28 @@
     justify-content: center;
   }
 }
+@media (max-width: 850px) {
+  .intro ~ .showcase, .intro ~ .bio, .intro ~ .invitation {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 580px;
+  }
+  html:not([data-motion="cinematic"]) .network svg [filter],
+  html:not([data-motion="cinematic"]) .intro :is(.floating,.node,.network > svg,.editor svg),
+  html:not([data-motion="cinematic"]) .boot svg {filter:none}
+  html:not([data-motion="cinematic"]) .intro :is(.editor,.network,.node) {backdrop-filter:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-motion="cinematic"] .lost {animation: lost-signal 2.3s ease-in-out infinite alternate}
+  html[data-motion="cinematic"] .intro::after {
+    content:''; inset:0; position:absolute; pointer-events:none;
+    background:radial-gradient(ellipse at 15% 28%,var(--tint),transparent 44%);
+    animation:ambient 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes ambient { to { opacity:.2; transform:translateY(18px) } }
+@keyframes lost-signal { to { opacity:.6; transform:translateY(-9px) scale(1.08) } }
+.lost { font:500 19px var(--font-mono);color:var(--g-blue);padding:18px }
+html[data-motion=minimal] *,html[data-motion=minimal] *::after,html[data-motion=minimal] *::before{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 .find-trigger,
 .finder button {
   display: grid;

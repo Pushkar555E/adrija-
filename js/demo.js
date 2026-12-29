@@ -76,4 +76,33 @@ export function setupDemo() {
       (estimate < 0 ? ' (negative estimates shown as zero)' : '');
   }
   fit();
+  const journal = document.createElement('details');
+  journal.innerHTML = '<summary>Experiment journal</summary><p>Compare a forecast with its in-sample mean absolute error. Runs stay on this device.</p><button class="chip-link" type="button">Save experiment</button><ol></ol>';
+  $('prediction').append(journal);
+  const list = journal.querySelector('ol');
+  let experiments=[];
+  try {experiments=JSON.parse(localStorage.getItem('forecast-runs')||'[]')}catch{}
+  const render = () => {
+    list.replaceChildren();
+    for(const run of experiments) {
+      const li=document.createElement('li');
+      const button=document.createElement('button');
+      button.className='chip-link';
+      button.textContent='Restore';
+      button.onclick=()=>{controls.forEach((c,i)=>c.input.value=run.values[i]);fit()};
+      li.append(document.createTextNode(run.values.join(', ')+' → '+run.result+' · MAE '+run.error+' '),button);
+      list.append(li);
+    }
+  };
+  journal.querySelector('button').onclick=()=>{
+    const values=controls.map(c=>Number(c.input.value));
+    const mean=values.reduce((a,v)=>a+v,0)/6;
+    const slope=values.reduce((s,v,i)=>s+(i-2.5)*(v-mean),0)/17.5;
+    const error=values.reduce((s,v,i)=>s+Math.abs(v-mean-slope*(i-2.5)),0)/6;
+    experiments.unshift({values,error:error.toFixed(2),result:Math.max(0,Math.round(mean+3.5*slope))});
+    experiments=experiments.slice(0,10);
+    try{localStorage.setItem('forecast-runs',JSON.stringify(experiments))}catch{}
+    render();
+  };
+  render();
 }

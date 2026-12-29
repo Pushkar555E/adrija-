@@ -7,13 +7,23 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node -e \"require('node:fs').copyFileSync('dist/pages/404.html', 'dist/404.html')\"",
-    "preview": "vite preview"
+    "postbuild": "node scripts/finish.mjs && node scripts/verify.mjs",
+    "preview": "vite preview",
+    "refresh": "node scripts/refresh.mjs",
+    "prebuild": "node scripts/prepare.mjs",
+    "test": "playwright test",
+    "audit:performance": "node scripts/performance.mjs",
+    "editor": "node scripts/editor.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1",
     "vite": "^8.0.4"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "^2.0.1",
+    "sql.js": "^1.17.0",
+    "web-vitals": "^6.2.3"
   }
 }

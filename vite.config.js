@@ -2,6 +2,7 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  preview: { open: false },
   server: {
     port: 5174,
     open: true,
@@ -9,6 +10,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        future: resolve(__dirname, 'pages/workspace.html'),
         'lab': resolve(__dirname, 'pages/lab.html'),
         'recruiter': resolve(__dirname, 'pages/recruiter.html'),
         'case-checker': resolve(__dirname, 'pages/case-checker.html'),

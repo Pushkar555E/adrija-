@@ -1,9 +1,10 @@
+import { motion as preference } from './motion.js';
 const canvas = document.querySelector('.model-stage canvas');
 const ctx = canvas.getContext('2d');
 const info = document.getElementById('model-caption');
 const intro = info.textContent;
 const buttons = [...document.querySelectorAll('.layers button')];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = preference;
 const coarse = matchMedia('(pointer: coarse)');
 const tau = 2 * Math.PI;
 const initial = -0.62;

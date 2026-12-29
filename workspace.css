@@ -1,0 +1,312 @@
+.workspace {
+  padding-top: 124px;
+}
+.workspace .worktop,
+.workspace .desklabel,
+.workspace .w-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.workspace .module {
+  scroll-margin-top: 90px;
+}
+.workspace .panel {
+  margin-block: 15px;
+}
+.workspace button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.workspace button,
+.workspace a {
+  touch-action: manipulation;
+}
+.workspace .chip-link[aria-pressed='true'],
+.workspace #analyze,
+.workspace #query,
+.workspace #send {
+  background: var(--solid);
+  color: white;
+}
+.workspace :is(select, code) {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  padding: 12px;
+  font: 500 16px var(--font-body);
+  background: var(--bg);
+  color: var(--text-bright);
+  border: 1px solid var(--border);
+  margin: 14px 0;
+}
+.workspace :is(.desktop, .space) {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  padding: clamp(12px, 3vw, 40px);
+  background-color: #0c1835;
+  color: white;
+  border: 1px solid #779fff70;
+  overflow: hidden;
+}
+.workspace .journal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+}
+.workspace .journal article {
+  margin: 0;
+}
+.workspace .journal h3 {
+  margin-top: 12px;
+}
+.workspace #response,
+.workspace #thread {
+  max-height: 360px;
+  overflow: auto;
+}
+.workspace #thread .turn {
+  margin: 14px 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.workspace #thread .chip-link {
+  margin: 3px;
+}
+.workspace #conversation button {
+  min-width: 90px;
+}
+.workspace details {
+  padding: 12px 0;
+}
+.workspace details summary {
+  padding-block: 12px;
+}
+.workspace #voice {
+  font-size: 14px;
+}
+.workspace #matches {
+  padding: 10px 0;
+}
+.workspace #tailored a {
+  margin-bottom: 24px;
+}
+html[data-motion='minimal'] *,
+html[data-motion='minimal'] *::after,
+html[data-motion='minimal'] *::before {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+.lost {
+  font: 500 18px var(--font-mono);
+  color: var(--g-blue);
+  padding: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost {
+    animation: lost 2s ease-in-out infinite alternate;
+  }
+  html[data-motion='cinematic'] :is(.desktop, .space)::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(ellipse at 30% 35%, #62abfc4a, transparent 40%);
+    z-index: -1;
+    animation: atmosphere 9s ease-in-out infinite alternate;
+  }
+  html[data-motion='cinematic'] .tile:hover img,
+  html[data-motion='cinematic'] .study:hover img {
+    scale: 1.04;
+    transition: scale 0.45s;
+  }
+}
+@keyframes atmosphere {
+  to {
+    transform: translate3d(30%, 8%, 0) rotate(25deg);
+  }
+}
+@keyframes lost {
+  to {
+    opacity: 0.6;
+    transform: translateY(-6px);
+  }
+}
+@media print {
+  body:has(.workspace)
+    :is(
+      header,
+      footer,
+      .worktop,
+      .read-progress,
+      .workspace > h1,
+      #scene,
+      #scene + .rail,
+      #windows,
+      #panels > section:not(#match),
+      #match > *:not(#tailored)
+    ) {
+    display: none !important;
+  }
+  .workspace #match,
+  .workspace #tailored {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .workspace #tailored p {
+    font-size: 11pt;
+  }
+  .workspace #tailored a {
+    padding: 0;
+    border: none;
+    min-height: 0;
+  }
+}
+.workspace .space {
+  background:
+    radial-gradient(ellipse at 48% 33%, #553388aa, transparent 54%),
+    radial-gradient(#c0cbfe80 1px, transparent 1px) 4px 7px/43px 47px,
+    linear-gradient(120deg, #151039, #25255e);
+  text-align: center;
+}
+.orbit {
+  position: relative;
+  height: 350px;
+  perspective: 870px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.orbit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72%, 630px);
+  height: 200px;
+  border-radius: 100%;
+  border: 1px solid #bdb6ff80;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 20px #bfabff25;
+}
+.star,
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+.star {
+  font-size: 54px;
+  color: #ffe8ac;
+  text-shadow: 0 0 29px #ffcf7d;
+}
+.planet {
+  background: none;
+  border: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+.planet i {
+  position: relative;
+  display: block;
+  width: clamp(40px, 7vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 27% 20%,
+    #fff,
+    hsl(var(--tone) 88% 72%) 24%,
+    hsl(var(--tone) 75% 41%) 60%,
+    #0f0925 84%
+  );
+  box-shadow: 0 0 24px hsl(var(--tone) 90% 74% / 0.48);
+}
+.planet:nth-child(4) i:after {
+  content: '';
+  position: absolute;
+  inset: 36% -20%;
+  transform: rotate(-24deg);
+  border-radius: 100%;
+  border: 2px solid #b7e8ff;
+}
+.planet[aria-pressed='true'] i {
+  outline: 1px solid white;
+  outline-offset: 5px;
+}
+.planet b {
+  text-shadow: 0 2px 6px #000;
+}
+.planet-info p {
+  color: white;
+  margin: 4px auto 14px;
+}
+.space .rail {
+  justify-content: center;
+}
+.space .chip-link,
+.space .chip-link:hover {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #e2ddff80;
+}
+.workspace #chain {
+  padding: 0;
+  list-style: none;
+}
+.workspace #chain li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: grab;
+  margin-bottom: 8px;
+  padding: 12px;
+}
+#chain b {
+  min-width: 130px;
+  flex: 1;
+}
+.workspace #chain input {
+  max-width: 100px;
+  margin: 0;
+}
+#bill {
+  float: none;
+  display: block;
+}
+#output {
+  overflow: auto;
+  max-height: 390px;
+}
+#output table {
+  border-collapse: collapse;
+  width: 100%;
+}
+#output td,
+#output th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 480px) {
+  .planet {
+    font-size: 12px;
+  }
+  .star {
+    font-size: 26px;
+  }
+  .orbit {
+    height: 310px;
+  }
+}

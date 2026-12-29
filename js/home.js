@@ -1,3 +1,4 @@
+import { motion } from './motion.js';
 const lazy = new IntersectionObserver(entries => {
   if (entries.some(entry => entry.isIntersecting)) {
     lazy.disconnect();
@@ -127,7 +128,7 @@ function initRoute() {
   const stops = [...route.querySelectorAll('button')];
   const caption = route.querySelector('.caption');
   const hint = caption.textContent;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = motion;
   const length = path.getTotalLength();
   const samples = Array.from({ length: 301 }, (_, n) => path.getPointAtLength(length * n / 300));
   const stroke = route.querySelector('use');
