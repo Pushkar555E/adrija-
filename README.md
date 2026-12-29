@@ -30,6 +30,4 @@ npm run dev
 
 ## Contact delivery
 
-The default form opens a prefilled draft in the visitor’s email app. The visitor must send it there. The public recipient is set in index.html and pages/contact.html. VITE_CONTACT_EMAIL overrides the address when JavaScript is enabled.
-
-For direct delivery, set VITE_FORMSPREE_ID to a verified public form ID or https://formspree.io/f/ URL and rebuild. Never use private keys in VITE_ variables.
+The contact form posts to the public Formspree endpoint in pages/contact.html. Manage the verified notification recipient in Formspree. The displayed email link is independent of this setting.
