@@ -1,0 +1,83 @@
+.id-tools {
+  width:min(100%,470px);
+  margin:auto;
+  min-width:0;
+  --id-radius:100px;
+}
+.id-actions {
+  display:grid;
+  grid-template-columns:1.2fr 1fr .92fr;
+  gap:6px;
+  margin-top:16px;
+}
+.id-actions > *, .id-dialog button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:46px;
+  padding:0;
+  font:inherit;
+  font-weight:650;
+  font-size:clamp(.76rem, 2.6vw, .9rem);
+  background:var(--bg-card);
+  color:var(--text-bright);
+  border:1px solid var(--border);
+  border-radius:var(--id-radius);
+  cursor:pointer;
+  text-decoration:none;
+}
+.id-actions svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.id-actions > *:hover,.id-dialog button:hover {border-color:var(--g-blue)}
+#share-id,#copy-card {
+  background:linear-gradient(120deg,#6743cf,#5138b5);
+  color:white;
+  border:0;
+}
+.id-dialog {
+  margin:auto;
+  padding:42px 18px 10px;
+  text-align:center;
+  color:var(--text-bright);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  width:min(94vw,370px);
+  max-height:92dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.id-dialog::backdrop {background:#070821b8}
+.id-dialog form button {
+  position:absolute;
+  top:4px;
+  right:4px;
+  width:46px;
+  border:0;
+  background:transparent;
+  font-size:24px;
+}
+.id-dialog h2 {font-size:1.4rem}
+.id-dialog img {
+  display:block;
+  margin:16px auto 8px;
+  max-width:100%;
+  height:auto;
+  background:white;
+  border-radius:12px;
+}
+.id-dialog a {display:inline-block;color:var(--g-blue);padding:10px 0}
+.id-dialog > button,.id-dialog input {width:100%;margin-top:8px;font-size:.95rem}
+.id-dialog output {display:block;min-height:26px;margin-top:6px;font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){
+  .id-dialog[open]{animation:id-open .22s ease-out}
+  @keyframes id-open {from{opacity:0;transform:translateY(12px)}}
+}

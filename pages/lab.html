@@ -54,6 +54,7 @@
             ><a class="chip-link" href="#assistant">Ask about me</a>
           </div>
         </div>
+        <div class="id-tools">
         <div class="cloud-id" id="identity">
           <div class="id-rotor">
             <button type="button" class="id-face id-front" title="Flip for contact details">
@@ -130,6 +131,29 @@
               </div>
             </div>
           </div>
+        </div>
+          <div class="id-actions" role="group" aria-label="Developer ID">
+            <a href="/Adrija-Paul-ID.png" download="Adrija-Paul-ID.png">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download
+            </a>
+            <button id="show-qr" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4m-6 4h2m4 0h.1M21 13h.1"/></svg>QR code
+            </button>
+            <button id="share-id">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/></svg>Share
+            </button>
+          </div>
+          <dialog class="id-dialog" aria-labelledby="qr-title">
+            <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+            <h2 id="qr-title">Adrija Paul</h2>
+            <p>Scan to open my portfolio</p>
+            <img src="/profile-qr.svg" alt="Adrija Paul portfolio QR code" width="222" height="222" />
+            <a href="https://adrija-paul.vercel.app/">adrija-paul.vercel.app</a>
+            <button id="copy-card">Copy ID link</button>
+            <button id="copy-site">Copy portfolio link</button>
+            <output aria-live="polite"></output>
+            <input readonly hidden aria-label="Link to copy" />
+          </dialog>
         </div>
       </div>
       <div class="split">
