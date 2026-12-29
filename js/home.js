@@ -1,3 +1,4 @@
+import './model.js';
 import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectNav('home');
 injectFooter();
@@ -190,3 +191,22 @@ function initRoute() {
   still.addEventListener('change', update);
 }
 initRoute();
+
+
+const heroStage = document.querySelector('.network');
+const hover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let tiltFrame;
+heroStage.addEventListener('pointermove', event => {
+  if (!hover.matches || event.pointerType !== 'mouse') return;
+  cancelAnimationFrame(tiltFrame);
+  tiltFrame = requestAnimationFrame(() => {
+    const rect = heroStage.getBoundingClientRect();
+    heroStage.style.setProperty('--tilt-x', (0.5 - (event.clientY - rect.top) / rect.height) * 8 + 'deg');
+    heroStage.style.setProperty('--tilt-y', ((event.clientX - rect.left) / rect.width - 0.5) * 10 + 'deg');
+  });
+}, { passive: true });
+heroStage.onpointerleave = () => {
+  cancelAnimationFrame(tiltFrame);
+  heroStage.style.removeProperty('--tilt-x');
+  heroStage.style.removeProperty('--tilt-y');
+};

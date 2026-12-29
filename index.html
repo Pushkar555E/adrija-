@@ -231,6 +231,7 @@
               >
               <a href="/pages/badges.html">Cloud badges ↗</a>
             </div>
+            <a class="model-link" href="#explore"><span aria-hidden="true">◎</span> Explore my 3D globe ↓</a>
           </div>
           <div class="lab">
             <div class="network">
@@ -463,6 +464,27 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+      <section class="shell exhibit" id="explore" aria-labelledby="model-title">
+        <div class="model-info">
+          <p class="micro">Interactive 3D</p>
+          <h2 id="model-title">Cloud in orbit</h2>
+          <div class="layers" role="group" aria-label="Choose a layer">
+            <button data-description="API Gateway checks a request and routes it to a service such as Cloud Run.">Gateway</button>
+            <button data-description="Pub/Sub passes an event to subscribers so the service can continue handling requests.">Messaging</button>
+            <button data-description="BigQuery stores the incoming records in a table where SQL can reveal patterns over time.">Analytics</button>
+          </div>
+          <p id="model-caption" aria-live="polite">Choose an orbit to see how a request becomes a record in a cloud application.</p>
+        </div>
+        <div class="model-stage">
+          <canvas width="440" height="360" tabindex="0" role="img" aria-label="A three-dimensional globe with three satellite orbits. Use left and right arrow keys to turn it." aria-describedby="model-help"></canvas>
+          <div class="model-tools">
+            <button aria-label="Rotate left" data-turn="-1">←</button>
+            <span id="model-help">Drag to rotate</span>
+            <button aria-label="Rotate right" data-turn="1">→</button>
+            <button data-reset>Reset</button>
+          </div>
         </div>
       </section>
       <section class="shell bio" id="about">

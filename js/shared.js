@@ -178,3 +178,55 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     });
   }, { passive: true });
 }
+
+// Keep the operating-system cursor and text selection behavior intact.
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const trail = document.createElement('div');
+trail.className = 'pointer-trail';
+trail.setAttribute('aria-hidden', 'true');
+trail.innerHTML = '<span></span>';
+document.body.append(trail);
+let lastSpark = 0;
+let pointerFrame = 0;
+function leave() {
+  cancelAnimationFrame(pointerFrame);
+  trail.hidden = true;
+}
+function spark(x, y, angle, size) {
+  if (document.querySelectorAll('.pointer-spark').length >= 10) return;
+  const el = document.createElement('i');
+  el.className = 'pointer-spark';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.setProperty('--fly-x', Math.cos(angle) * size + 'px');
+  el.style.setProperty('--fly-y', Math.sin(angle) * size + 'px');
+  document.body.append(el);
+  el.onanimationend = el.onanimationcancel = () => el.remove();
+  setTimeout(() => el.remove(), 850);
+}
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !fine.matches || reduce.matches ||
+    e.target.closest('input, textarea, select, [contenteditable], dialog, .blog-modal, .boot')) return leave();
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = requestAnimationFrame(() => {
+    trail.hidden = false;
+    trail.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+    trail.classList.toggle('over', Boolean(e.target.closest('a, button, summary, canvas')));
+    if (!e.buttons && performance.now() - lastSpark > 90) {
+      lastSpark = performance.now();
+      spark(e.clientX, e.clientY, lastSpark / 130, 12);
+    }
+  });
+}, { passive: true });
+document.addEventListener('pointerdown', e => {
+  if (reduce.matches || e.button !== 0 || !e.target.closest('button, .main-action, .model-link')) return;
+  if (e.pointerType === 'mouse' && !fine.matches) return;
+  for (let i = 0; i < 4; i++) spark(e.clientX, e.clientY, i*Math.PI/2+.6, 26);
+}, { passive: true });
+document.addEventListener('pointerleave', leave);
+document.addEventListener('keydown', leave);
+window.addEventListener('blur', leave);
+reduce.addEventListener('change', leave);
+fine.addEventListener('change', leave);
+leave();
