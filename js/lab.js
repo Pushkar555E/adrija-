@@ -1,6 +1,7 @@
 import profile from './profile.js';
 import badges from './credentials.json';
 import { setupDemo } from './demo.js';
+import { setupCloudID } from './cloud-id.js';
 const $ = (id) => document.getElementById(id);
 const el = (tag, text) => {
   const node = document.createElement(tag);
@@ -13,6 +14,7 @@ function link(title, href) {
   return a;
 }
 setupDemo();
+setupCloudID(profile);
 let size = 6;
 function renderBadges() {
   const query = $('findBadge').value.toLowerCase().trim();
