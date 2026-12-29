@@ -9,6 +9,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        'lab': resolve(__dirname, 'pages/lab.html'),
+        'recruiter': resolve(__dirname, 'pages/recruiter.html'),
+        'case-checker': resolve(__dirname, 'pages/case-checker.html'),
+        'case-notes': resolve(__dirname, 'pages/case-notes.html'),
+        'case-portfolio': resolve(__dirname, 'pages/case-portfolio.html'),
         main:          resolve(__dirname, 'index.html'),
         about:         resolve(__dirname, 'pages/about.html'),
         skills:        resolve(__dirname, 'pages/skills.html'),

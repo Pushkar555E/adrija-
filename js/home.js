@@ -1,4 +1,10 @@
-import './model.js';
+const lazy = new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting)) {
+    lazy.disconnect();
+    import('./model.js');
+  }
+}, { rootMargin: '600px' });
+lazy.observe(document.querySelector('.model-stage'));
 import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectNav('home');
 injectFooter();

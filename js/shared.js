@@ -1,3 +1,4 @@
+import { mountTools } from './tools.js';
 export const PROFILE_LINKS = {
   github: 'https://github.com/Adrija05D',
   linkedin: 'https://www.linkedin.com/in/adrija-paul-714851339',
@@ -8,6 +9,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const sections = [
   ['home', 'Home'],
+  ['lab', 'Cloud studio'],
   ['projects', 'Projects'],
   ['badges', 'Cloud'],
   ['about', 'About'],
@@ -47,6 +49,7 @@ export function injectNav(active) {
       </div>
     </div>`;
   document.body.prepend(header);
+  mountTools(header);
   const menu = header.querySelector('.menu-trigger');
   function expand(value) {
     header.classList.toggle('expanded', value);
@@ -76,7 +79,7 @@ export function injectNav(active) {
     root.style.setProperty('--origin', e.clientX + 'px ' + e.clientY + 'px');
     const transition = document.startViewTransition(toggle);
     transition.ready.catch(() => {});
-    transition.finished.finally(() => root.style.removeProperty('--origin'));
+    transition.finished.catch(() => {}).finally(() => root.style.removeProperty('--origin'));
   };
 }
 export function injectFooter() {

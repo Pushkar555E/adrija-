@@ -54,4 +54,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://adrija-paul.vercel.app/pages/lab.html</loc></url>
+  <url><loc>https://adrija-paul.vercel.app/pages/recruiter.html</loc></url>
+  <url><loc>https://adrija-paul.vercel.app/pages/case-checker.html</loc></url>
+  <url><loc>https://adrija-paul.vercel.app/pages/case-notes.html</loc></url>
+  <url><loc>https://adrija-paul.vercel.app/pages/case-portfolio.html</loc></url>
 </urlset>

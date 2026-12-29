@@ -31,3 +31,12 @@ npm run dev
 ## Contact delivery
 
 The contact form posts to the public Formspree endpoint in pages/contact.html. Manage the verified notification recipient in Formspree. The displayed email link is independent of this setting.
+
+## Portfolio tools
+
+Use Ctrl or Command + K to search. The recruiter overview lives at /pages/recruiter.html and the interactive demos at /pages/lab.html.
+
+- Update availability in js/profile.js and the HTML fallback in index.html and pages/recruiter.html. Add only confirmed dates.
+- js/credentials.json holds a snapshot of public Google Skills titles, dates and IDs. Update the displayed total when refreshing it. js/repositories.json is a dated fallback for the public GitHub API.
+- The guide ranks curated examples locally. Questions stay in the browser.
+- The production domains send page names to /api/visit. Filter Vercel runtime logs for pageview to see counts within log retention. No visitor identifier, query string or message is included in the event. DNT and GPC opt out. Setting VITE_WEB_ANALYTICS to enabled switches to Vercel Web Analytics if enabled for the project.

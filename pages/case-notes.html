@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Architecture Notes | Adrija Paul</title>
+    <meta
+      name="description"
+      content="A long lab journal makes one routing rule or SQL example difficult to find."
+    />
+    <link rel="canonical" href="https://adrija-paul.vercel.app/pages/case-notes.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Cloud Architecture Notes · Adrija Paul" />
+    <meta
+      property="og:description"
+      content="A long lab journal makes one routing rule or SQL example difficult to find."
+    />
+    <meta property="og:url" content="https://adrija-paul.vercel.app/pages/case-notes.html" />
+    <meta property="og:image" content="https://adrija-paul.vercel.app/project-images/notes.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Cloud Architecture Notes",
+        "description": "A long lab journal makes one routing rule or SQL example difficult to find.",
+        "url": "https://adrija-paul.vercel.app/pages/case-notes.html",
+        "author": { "@type": "Person", "name": "Adrija Paul", "url": "https://adrija-paul.vercel.app" }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('adrija-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+      <span class="overline">Project 02 / 3 · Google Cloud · SQL</span>
+      <h1>Cloud Architecture Notes</h1>
+      <div class="split">
+        <div>
+          <section class="module">
+            <h2>The problem</h2>
+            <p>A long lab journal makes one routing rule or SQL example difficult to find.</p>
+          </section>
+          <section class="module">
+            <h2>Design decision</h2>
+            <p>
+              I organized notes by infrastructure, pipelines and frontend topics. The reader keeps
+              examples with their explanations, including the route from Pub/Sub through Dataflow to
+              BigQuery.
+            </p>
+          </section>
+          <div class="rail">
+            <a class="chip-link" href="/pages/notes.html">Open project ↗</a
+            ><a class="chip-link" href="https://github.com/Pushkar555E/adrija-">Source code ↗</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            class="case-art"
+            src="/project-images/notes.jpg"
+            alt="Cloud Architecture Notes project preview"
+          />
+          <figcaption>Google Cloud · SQL</figcaption>
+        </figure>
+      </div>
+      <section class="module">
+        <h2>How it works</h2>
+        <ol class="pipeline">
+          <li style="--step: 0">Lab notes</li>
+          <li style="--step: 1">Topic index</li>
+          <li style="--step: 2">Search</li>
+          <li style="--step: 3">Reader</li>
+        </ol>
+        <p>
+          Filter by a cloud topic and open the matching example. Follow how the event schema affects the
+          query.
+        </p>
+      </section>
+      <div class="rail">
+        <a class="chip-link" href="/pages/projects.html">← All projects</a
+        ><a class="chip-link" href="/pages/case-portfolio.html"
+          >Next · Portfolio &amp; credential system →</a
+        >
+      </div>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+  </body>
+</html>

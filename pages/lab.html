@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud studio | Adrija Paul</title>
+    <meta
+      name="description"
+      content="I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems."
+    />
+    <link rel="canonical" href="https://adrija-paul.vercel.app/pages/lab.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Cloud studio · Adrija Paul" />
+    <meta
+      property="og:description"
+      content="I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems."
+    />
+    <meta property="og:url" content="https://adrija-paul.vercel.app/pages/lab.html" />
+    <meta property="og:image" content="https://adrija-paul.vercel.app/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Cloud studio",
+        "description": "I turn cloud experiments into interactive tools and technical notes. I’m especially interested in how events travel from APIs into analytics systems.",
+        "url": "https://adrija-paul.vercel.app/pages/lab.html",
+        "author": { "@type": "Person", "name": "Adrija Paul", "url": "https://adrija-paul.vercel.app" }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('adrija-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+      <div class="split">
+        <div>
+          <span class="overline">Adrija / Interactive portfolio</span>
+          <h1>Cloud studio</h1>
+          <p>Follow a cloud event, change the load on a pipeline or explore my learning journal.</p>
+          <div class="rail">
+            <a class="chip-link" href="#demo">Pipeline simulator</a
+            ><a class="chip-link" href="#prediction">ML forecast</a
+            ><a class="chip-link" href="#credentials">Credential garden</a
+            ><a class="chip-link" href="#assistant">Ask about me</a>
+          </div>
+        </div>
+        <div class="sky panel">
+          <svg viewBox="0 0 320 160" aria-hidden="true">
+            <path
+              d="M40 100Q100 10 157 70T280 45M40 100Q135 180 180 110T280 45"
+              fill="none"
+              stroke="currentColor"
+              stroke-dasharray="4 6"
+            />
+          </svg>
+          <button id="cloud" aria-label="Reveal the cloud constellation">☁</button>
+          <div class="cloud-services" aria-label="Choose a service">
+            <button>Gateway</button><button>Pub/Sub</button><button>BigQuery</button>
+          </div>
+          <p id="service" aria-live="polite">Choose a service to follow an event.</p>
+          <div class="rail">
+            <a class="chip-link" href="/#explore">Rotate the cloud model ↗</a
+            ><a class="chip-link" href="/pages/notes.html">Explore notes</a>
+          </div>
+          <p id="wish" hidden>My goal is to build cloud and AI tools at Google.</p>
+        </div>
+      </div>
+      <div class="split">
+        <section class="module" id="demo">
+          <h2>Streaming dashboard</h2>
+          <label
+            >Incoming events per second <output id="rate"></output
+            ><input type="range" min="10" max="200" value="80" id="volume"
+          /></label>
+          <label
+            >Processing capacity per second <output id="cap"></output
+            ><input type="range" min="10" max="200" value="60" id="capacity"
+          /></label>
+          <div id="chart" aria-live="polite"></div>
+          <p>One-minute simulation with a constant input rate and an empty starting queue.</p>
+        </section>
+        <section class="module" id="assistant">
+          <h2>Ask the cloud guide</h2>
+          <p>
+            Ask about Adrija’s work, skills or education. A local text classifier matches your question
+            with portfolio facts.
+          </p>
+          <form id="ask">
+            <label for="question">Your question</label
+            ><input
+              id="question"
+              required
+              maxlength="240"
+              placeholder="How does the skincare checker work?"
+            /><button class="chip-link">Ask ↗</button>
+          </form>
+          <div id="answer" aria-live="polite"></div>
+          <details>
+            <summary>Explore the model</summary>
+            <p>
+              Nearest-neighbor search ranks examples by cosine similarity using TF-IDF word weights.
+              Scores show word overlap, not probabilities.
+            </p>
+            <div id="scores"></div>
+          </details>
+        </section>
+      </div>
+      <section class="module" id="prediction">
+        <span class="overline">Machine learning · Linear regression</span>
+        <h2>Forecast the next minute</h2>
+        <p>
+          Adjust six sample traffic readings. The line fits a trend to those measurements and predicts
+          the next request rate. A sudden spike can throw the estimate off.
+        </p>
+        <div class="split">
+          <div id="samples"></div>
+          <div class="panel">
+            <svg
+              id="forecast"
+              viewBox="0 0 350 180"
+              role="img"
+              aria-label="Six measured request rates and a one-minute forecast"
+            >
+              <path d="M15 40H335M15 90H335M15 140H335" stroke="var(--border)" />
+              <polyline id="actual" stroke="var(--g-blue)" stroke-width="3" fill="none" />
+              <path id="trend" stroke="#db749f" stroke-width="3" fill="none" stroke-dasharray="6 5" />
+              <circle id="predicted" r="6" fill="#db749f" />
+            </svg>
+            <p id="estimate" aria-live="polite"></p>
+            <small>Solid · observations &nbsp; / &nbsp; Dashed · fitted trend</small>
+          </div>
+        </div>
+      </section>
+      <section class="module" id="credentials">
+        <h2>Credential garden</h2>
+        <p>
+          130 badges collected from my
+          <a href="https://www.skills.google/public_profiles/a8cc2329-cd2c-4673-8fc8-70bd6c557032"
+            >Google Skills profile ↗</a
+          >. Open any badge to verify it.
+        </p>
+        <label for="findBadge">Filter by title or date</label
+        ><input id="findBadge" type="search" placeholder="Try Kubernetes, AI or 2025" />
+        <p id="count" role="status"></p>
+        <div id="collection" class="triptych"></div>
+        <button class="chip-link" id="more">Show more</button>
+      </section>
+      <section class="module">
+        <h2>Field notes</h2>
+        <p>My project scrapbook · choose a page to see what I learned.</p>
+        <div class="triptych">
+          <a href="/pages/case-checker.html" class="tile"
+            ><img src="/project-images/checker.jpg" alt="" loading="lazy" /><b
+              >Skincare Active Checker ↗</b
+            ><small>JavaScript · Rule engine</small></a
+          ><a href="/pages/case-notes.html" class="tile"
+            ><img src="/project-images/notes.jpg" alt="" loading="lazy" /><b
+              >Cloud Architecture Notes ↗</b
+            ><small>Google Cloud · SQL</small></a
+          ><a href="/pages/case-portfolio.html" class="tile"
+            ><img src="/project-images/portfolio.jpg" alt="" loading="lazy" /><b
+              >Portfolio &amp; credential system ↗</b
+            ><small>Vite · SVG · Google Skills</small></a
+          >
+        </div>
+      </section>
+      <section class="module" id="activity" data-source="github">
+        <h2>GitHub activity</h2>
+        <p id="repo-status">Loading public repositories…</p>
+        <div id="repos"></div>
+        <div class="rail">
+          <a class="chip-link" href="https://github.com/Adrija05D">Full contribution history ↗</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+  </body>
+</html>

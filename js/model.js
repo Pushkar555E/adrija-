@@ -9,7 +9,7 @@ const tau = 2 * Math.PI;
 const initial = -0.62;
 let yaw = initial, target = initial, pitch = 0.4, tilt = pitch;
 let selected = -1, focus = 0, phase = 0;
-let visible = false, frame = 0, lastTime = 0, drag = null, paused = false;
+let visible = false, frame = 0, lastTime = 0, drag = null, paused = document.documentElement.classList.contains("economy");
 
 
 function rotate([x, y, z]) {
@@ -69,7 +69,7 @@ pause.onclick = () => {
   pause.textContent = paused ? 'Play' : 'Pause';
   requestDraw();
 };
-pause.textContent = 'Pause';
+pause.textContent = paused ? 'Play' : 'Pause';
 document.querySelector('.model-tools').append(pause);
 function motion() {
   pause.hidden = reduced.matches;
