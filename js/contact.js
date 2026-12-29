@@ -23,10 +23,31 @@ form.addEventListener('input', () => {
 });
 
 function showSuccess() {
+  const start = submit.getBoundingClientRect();
   status.style.removeProperty('display');
   status.classList.add('sent');
   status.replaceChildren($('sentArtwork').content.cloneNode(true));
   status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !status.animate) return;
+
+  // Measure after scrolling so the card grows from the button even near the viewport edge.
+  const end = status.getBoundingClientRect();
+  const shift = start.top + start.height / 2 - end.top - end.height / 2;
+  const inset = Math.max(0, (end.height - start.height) / 2);
+  status.animate([
+    {
+      transform: `translateY(${shift}px)`,
+      clipPath: `inset(${inset}px 0 round var(--button))`,
+      backgroundColor: 'var(--solid)',
+    },
+    { transform: 'none', clipPath: 'inset(0 round var(--radius))', backgroundColor: 'transparent' },
+  ], { duration: 360, easing: 'cubic-bezier(.18,.78,.22,1)' });
+  for (const child of status.children) {
+    child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 60, fill: 'backwards' });
+  }
+  submit.animate([{ opacity: 0 }, { opacity: 1 }], {
+    delay: 180, duration: 230, fill: 'backwards',
+  });
 }
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.onclick = async () => {
@@ -54,7 +75,10 @@ form.onsubmit = async (event) => {
   }
 
   submit.disabled = true;
-  report('Sending…');
+  submit.setAttribute('aria-busy', 'true');
+  status.classList.remove('sent');
+  status.style.removeProperty('display');
+  status.replaceChildren();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   try {
@@ -69,6 +93,7 @@ form.onsubmit = async (event) => {
     return report('We couldn’t confirm delivery. Your message is still here. Please try again or use the email address above.');
   } finally {
     clearTimeout(timer);
+    submit.removeAttribute('aria-busy');
     submit.disabled = false;
   }
   form.reset();

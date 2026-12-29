@@ -278,8 +278,24 @@
                   ></textarea>
                 </div>
                 <div id="formSuccess" class="form-success" role="status"></div>
-                <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
-                  Send message
+                <button type="submit" id="contact-submit" class="btn btn-primary btn-full" aria-live="polite">
+                  <span class="send-label">Send message</span>
+                  <span class="sending">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <g class="bud" fill="#ebdaff">
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(0 18 18)" opacity="1"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(45 18 18)" opacity="0.915"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(90 18 18)" opacity="0.83"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(135 18 18)" opacity="0.745"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(180 18 18)" opacity="0.6599999999999999"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(225 18 18)" opacity="0.575"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(270 18 18)" opacity="0.49"/>
+                        <ellipse cx="18" cy="8" rx="3" ry="6" transform="rotate(315 18 18)" opacity="0.4049999999999999"/>
+                      </g>
+                      <circle class="pollen" cx="18" cy="18" r="3.5" fill="#ffe2ad"/>
+                    </svg>
+                    Sending…
+                  </span>
                 </button>
                 <a id="networkLink" class="btn btn-ghost btn-full" target="_blank" rel="noopener"
                   >Open LinkedIn ↗</a
