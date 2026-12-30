@@ -6,6 +6,15 @@ const lazy = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '600px' });
 lazy.observe(document.querySelector('.model-stage'));
+// Native lazy loading can fetch both previews more than a screen before they appear.
+const previews = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.src = target.dataset.preview;
+    previews.unobserve(target);
+  }
+}, { rootMargin: '350px 0px' });
+document.querySelectorAll('img[data-preview]').forEach(image => previews.observe(image));
 import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectNav('home');
 injectFooter();
