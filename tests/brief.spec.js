@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+
+test.use({permissions:['clipboard-read','clipboard-write'],isMobile:true,hasTouch:true,viewport:{width:320,height:760}});
+test('share a focused brief and print it independently', async ({page}) => {
+  await page.goto('/pages/recruiter.html');
+  const brief = page.locator('#brief');
+  const cards = brief.locator('article');
+  await expect(cards).toHaveCount(3);
+  await page.locator('a[href="#brief"]').tap();
+  await brief.locator('summary').tap();
+  await brief.locator('#brief-clear').tap();
+  await expect(brief.locator('#brief-copy')).toBeDisabled();
+  await brief.locator('#brief-options button').last().tap();
+  const title = await cards.locator('a').innerText();
+  await brief.locator('#brief-copy').tap();
+  await expect(brief.locator('output')).toHaveText('Brief link copied');
+  const url = await page.evaluate(()=>navigator.clipboard.readText());
+  await page.goto(url);
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.locator('a')).toHaveText(title);
+  expect(await brief.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.evaluate(()=>document.fonts.ready);
+  await brief.screenshot({path:'reports/brief.png',animations:'disabled'});
+  await page.evaluate(()=>{window.print=()=>{}});
+  await brief.locator('#brief-print').tap();
+  await page.emulateMedia({media:'print'});
+  await expect(brief.locator('header')).toBeVisible();
+  await expect(cards.locator('address')).toBeVisible();
+  await expect(page.locator('.studio > h1')).toBeHidden();
+  const pdf = await page.pdf({format:'A4',path:'reports/brief.pdf'});
+  expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  await expect(page.locator('.studio > h1')).toBeVisible();
+  await expect(brief).toBeHidden();
+});

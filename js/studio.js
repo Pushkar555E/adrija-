@@ -1,5 +1,6 @@
 import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 import profile from './profile.js';
+import { setupBrief } from './brief.js';
 injectNav(
   document.getElementById('demo') ? 'lab' : document.getElementById('share') ? 'recruiter' : 'projects',
 );
@@ -8,6 +9,7 @@ injectScrollProgress();
 initReveal();
 const share = document.getElementById('share');
 if (share) {
+  setupBrief(profile);
   const card = document.querySelector('.studio .split');
   card.querySelector('h2').textContent = profile.role;
   card.querySelector('p').textContent = profile.bio;

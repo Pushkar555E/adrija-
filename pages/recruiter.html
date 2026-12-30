@@ -90,6 +90,27 @@
           >
         </div>
       </section>
+      <section class="module" id="brief" aria-labelledby="brief-heading" hidden>
+        <span class="overline">Cloud Studio · Project collection</span>
+        <h2 id="brief-heading">Project brief</h2>
+        <p>Choose up to three case studies to share or save as a PDF.</p>
+        <details>
+          <summary>Choose projects <span id="brief-count"></span></summary>
+          <p>Tap a selected project to remove it and make room for another.</p>
+          <div id="brief-options"></div>
+          <button class="chip-link" id="brief-clear">Clear selection</button>
+        </details>
+        <div id="brief-preview">
+          <header></header>
+          <div id="brief-list"></div>
+        </div>
+        <div class="rail">
+          <button class="chip-link" id="brief-copy">Copy brief link</button>
+          <button class="chip-link" id="brief-print">Print or save PDF</button>
+        </div>
+        <output role="status"></output>
+        <input hidden readonly aria-label="Brief link" />
+      </section>
       <section class="module">
         <h2>Experience & learning</h2>
         <div class="chronicle">
