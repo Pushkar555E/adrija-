@@ -45,8 +45,9 @@
         <div>
           <span class="overline">Adrija / Interactive portfolio</span>
           <h1>Cloud studio</h1>
-          <p>Follow a cloud event, change the load on a pipeline or explore my learning journal.</p>
+          <p>Tune an alert model, follow a cloud event or explore my learning journal.</p>
           <div class="rail">
+            <a class="chip-link" href="#threshold">Alert model</a>
             <a class="chip-link" href="#services">Cloud services</a
             ><a class="chip-link" href="#demo">Pipeline simulator</a
             ><a class="chip-link" href="#prediction">ML forecast</a
@@ -156,6 +157,26 @@
           </dialog>
         </div>
       </div>
+      <section class="module experiment" id="threshold" aria-labelledby="threshold-title">
+        <div>
+          <span class="overline">Cloud studio · Applied AI</span>
+          <h2 id="threshold-title">Where would you draw the line?</h2>
+          <p>A model scores 24 sample cloud events. An event triggers an alert when its score meets or exceeds your threshold.</p>
+          <div class="tuning">
+            <label>Alert threshold <output id="cutoff">60%</output><input type="range" id="score" aria-label="Alert threshold" min="0" max="100" step="5" value="60" /></label>
+          </div>
+          <button class="chip-link" id="sensitive">Catch all incidents</button>
+          <button class="chip-link" id="strict">Avoid false alerts</button>
+          <button class="chip-link" id="restore">Reset</button>
+        </div>
+        <div class="instrument">
+          <div class="readout"><strong id="alerts"></strong> alerts</div>
+          <div class="keys"><span>Alert sent</span><span>No alert</span></div>
+          <div id="events" aria-hidden="true"></div>
+          <output id="accuracy" aria-live="polite"></output>
+          <small>Each dot is a simulated event. Precision measures how many alerts were correct. Recall measures how many incidents were found.</small>
+        </div>
+      </section>
       <div class="split">
         <section class="module" id="demo">
           <h2>Streaming dashboard</h2>

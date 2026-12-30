@@ -1,4 +1,5 @@
 import profile from './profile.js';
+import { setupExperiment } from './experiment.js';
 import { setupIdShare } from './id-share.js';
 import badges from './credentials.json';
 import { setupDemo } from './demo.js';
@@ -15,6 +16,7 @@ function link(title, href) {
   return a;
 }
 setupDemo();
+setupExperiment();
 setupIdShare();
 setupCloudID(profile);
 let size = 6;
