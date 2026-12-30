@@ -261,15 +261,14 @@ button {
   font: 700 clamp(66px, 7.75vw, 112px)/0.95 var(--font-display);
   letter-spacing: -0.078em;
   margin: 22px 0;
-  animation: unmask 0.76s var(--ease-out);
+
 }
-@keyframes unmask {
-  from {
-    clip-path: inset(0 0 100%);
-    transform: translateY(14px);
-  }
-  to {
-    clip-path: inset(0);
+/* Keep the signature display face and avoid extra mobile font downloads. */
+@media (max-width: 850px) {
+  :root[data-theme] {
+    --font-display: Display, system-ui, sans-serif;
+    --font-body: system-ui, sans-serif;
+    --font-mono: ui-monospace, monospace;
   }
 }
 .role {

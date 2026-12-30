@@ -28,9 +28,17 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
+      // Revisioned assets are immutable. Documents still check for newer deployments.
+      if (key.startsWith('/assets/') && !key.startsWith('/assets/setup-') && !url.search) {
+        const hit = await cache.match(key);
+        if (hit) return hit;
+      }
       try {
         const response = await fetch(request);
-        if (response.ok && !response.redirected && !url.search) await cache.put(key, response.clone());
+        if (response.ok && !response.redirected && !url.search) {
+          // A slow or full disk must not delay or discard the network response.
+          cache.put(key, response.clone()).catch(() => {});
+        }
         return response;
       } catch {
         return (await cache.match(key)) || Response.error();

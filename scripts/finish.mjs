@@ -8,8 +8,13 @@ const all = () =>
     .filter((f) => f.isFile())
     .map((f) => (f.parentPath + '/' + f.name).replaceAll('\\', '/').replace(/^dist\//, ''));
 for (const file of all().filter((f) => f.endsWith('.html'))) {
-  const html = read('dist/' + file, 'utf8')
+  const source = read('dist/' + file, 'utf8');
+  const css = [...source.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g)]
+    .map(([, href]) => '<link rel="preload" as="style" crossorigin href="' + href + '">').join('');
+  const html = source
     .replace(/<script>([\s\S]*?)<\/script>/g, (_, code) => {
+      // mode.js restores both preferences before first paint.
+      if (code.includes("localStorage.getItem('adrija-theme')") && code.includes('dataset.theme') && !code.includes('addEventListener')) return '';
       const src = '/assets/setup-' + index++ + '.js';
       write('dist' + src, code);
       return `<script src="${src}"></script>`;
@@ -17,7 +22,7 @@ for (const file of all().filter((f) => f.endsWith('.html'))) {
     .replace(/<link[^>]+rel="manifest"[^>]*>/g, '')
     .replace(
       '<head>',
-      '<head><link rel="manifest" href="/site.webmanifest"><script src="/mode.js"></script>',
+      '<head><link rel="manifest" href="/site.webmanifest">' + css + '<script src="/mode.js"></script>',
     )
     .replace(/\d+ (Google Skills badges|badges collected)/g, count + ' $1')
     .replaceAll('Open to internships', esc(profile.availability));

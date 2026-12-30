@@ -15,6 +15,10 @@ for (const file of files) {
   for (const m of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
     JSON.parse(m[1]);
 }
+const home = await readFile('dist/index.html', 'utf8');
+assert(!home.includes('class="boot"'), 'Keep the homepage visible during startup');
+assert(home.includes('rel="preload" as="style"'), 'Preload the homepage stylesheet');
+assert.equal((home.match(/<script src=/g) || []).length, 1, 'Only preferences should block parsing');
 const form = await readFile('dist/pages/contact.html', 'utf8');
 assert(form.includes('https://formspree.io/f/' + (data.first === 'Pushkar' ? 'xeaknrdw' : 'moewrkbo')));
 assert(new Set(data.projects.map((a) => a[1])).size === data.projects.length);
